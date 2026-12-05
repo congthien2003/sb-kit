@@ -19,7 +19,7 @@
   "Landing": {
     "Hero": {
       "eyebrow": "CLI cài skill cho coding agent",
-      "title": "Đưa quy trình làm việc vào dự án.",
+      "title": "Quy trình làm việc cho coding agent.",
       "description": "Cài skill để lập kế hoạch, tìm lỗi, review và viết tài liệu. Chọn quy trình phù hợp với dự án hoặc bắt đầu ứng dụng mới với Next.js và Hono.",
       "primaryCta": "Bắt đầu",
       "dockInstruction": "Chọn một module để xem cách skill hoạt động.",
@@ -79,6 +79,28 @@
         "example": "Ví dụ danh sách chọn skill",
         "selected": "đã chọn",
         "unselected": "chưa chọn"
+      }
+    },
+    "Faq": {
+      "eyebrow": "Hỏi đáp",
+      "title": "Giải đáp về agent skills.",
+      "items": {
+        "what": {
+          "question": "Agent skills là gì?",
+          "answer": "Agent skills là bộ hướng dẫn, quy tắc và script được đóng gói để dạy coding agent một quy trình lặp lại được, như lập kế hoạch thay đổi, tìm lỗi hoặc review diff. Mỗi skill nằm trong một thư mục riêng với file SKILL.md."
+        },
+        "install": {
+          "question": "Cài agent skills bằng sb-kit như thế nào?",
+          "answer": "Chạy npx sb-kit install trong dự án và chọn skill từ danh sách. Skill được cài vào .agents/skills và có thể cài thêm vào .claude/skills cho Claude Code. Skill đã có sẽ được giữ nguyên, trừ khi bạn chọn Replace selected."
+        },
+        "agents": {
+          "question": "sb-kit dùng được với coding agent nào?",
+          "answer": "Mọi agent đọc skill từ .agents/skills, và Claude Code qua .claude/skills hoặc plugin Claude Code của sb-kit."
+        },
+        "workflow": {
+          "question": "Một workflow cho agent trông như thế nào?",
+          "answer": "Ví dụ, sk-excute đọc code của bạn, viết spec để bạn duyệt, lập kế hoạch để bạn duyệt, rồi triển khai thay đổi, review diff và bàn giao kết quả."
+        }
       }
     }
   },

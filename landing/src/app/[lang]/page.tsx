@@ -5,6 +5,7 @@ import type { Locale } from '@/config/site';
 import { siteConfig } from '@/config/site';
 import ApproachSection from '@/components/sections/ApproachSection';
 import ContactSection from '@/components/sections/ContactSection';
+import FaqSection from '@/components/sections/FaqSection';
 import FeatureSection from '@/components/sections/FeatureSection';
 import HeroSection from '@/components/sections/HeroSection';
 import SkillExamplesSection from '@/components/sections/SkillExamplesSection';
@@ -77,6 +78,7 @@ export default async function Home({ params }: PageProps) {
       <FeatureSection />
       <SkillExamplesSection />
       <ApproachSection />
+      <FaqSection />
       <ContactSection lang={locale} />
     </>
   );
