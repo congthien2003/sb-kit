@@ -18,8 +18,6 @@ import './globals.css';
 
 const manrope = localFont({
   src: [
-    { path: '../../../public/fonts/Manrope-ExtraLight.ttf', weight: '200' },
-    { path: '../../../public/fonts/Manrope-Light.ttf', weight: '300' },
     { path: '../../../public/fonts/Manrope-Regular.ttf', weight: '400' },
     { path: '../../../public/fonts/Manrope-Medium.ttf', weight: '500' },
     { path: '../../../public/fonts/Manrope-SemiBold.ttf', weight: '600' },
