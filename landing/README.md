@@ -33,6 +33,9 @@ Set `NEXT_PUBLIC_SITE_URL` before running a production build. For a fresh clone,
 | `npm run build`        | Build the production application; requires `NEXT_PUBLIC_SITE_URL`, but no database. |
 | `npm run verify`       | Run `check` and the production build.                                               |
 | `npm run start`        | Serve a production build.                                                           |
+| `npm run seo:check`    | Check SEO output (titles, JSON-LD, FAQ, sitemap, robots) against a running server.  |
+
+`npm run seo:check [baseUrl]` fetches a running production server (default `http://localhost:3200`). Build and start with `NEXT_PUBLIC_SITE_URL=http://localhost:3200 npm run build` and `npx next start --port 3200`, then run it.
 
 There is no dedicated automated test framework. Review both localized routes at desktop and mobile widths. Check the install command button, keyboard navigation, theme persistence after reload, and the static hero with reduced motion enabled or WebGL disabled. If the contact form is configured, exercise its submission states.
 
