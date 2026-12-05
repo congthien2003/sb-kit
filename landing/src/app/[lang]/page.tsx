@@ -19,7 +19,7 @@ export async function generateMetadata({
   const { lang } = await params;
   const locale: Locale = lang === 'vi' ? 'vi' : 'en';
   const t = await getTranslations({ locale, namespace: 'Metadata' });
-  const title = siteConfig.name;
+  const title = t('title');
   const description = t('description');
   const previewImage = {
     url: new URL('/social-preview.png', siteConfig.url),

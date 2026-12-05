@@ -35,17 +35,27 @@ const themeInit = `try {
   if (theme === 'light' || theme === 'dark') document.documentElement.dataset.theme = theme;
 } catch {}`;
 
-export const metadata: Metadata = {
-  metadataBase: siteConfig.url,
-  title: {
-    default: siteConfig.name,
-    template: `%s | ${siteConfig.name}`,
-  },
-  description: 'A practical toolkit of agent skills and project workflows.',
-  icons: {
-    icon: '/favicon.svg',
-  },
-};
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ lang: string }>;
+}): Promise<Metadata> {
+  const { lang } = await params;
+  const locale = lang === 'vi' ? 'vi' : 'en';
+  const t = await getTranslations({ locale, namespace: 'Metadata' });
+
+  return {
+    metadataBase: siteConfig.url,
+    title: {
+      default: t('title'),
+      template: `%s | ${siteConfig.name}`,
+    },
+    description: t('description'),
+    icons: {
+      icon: '/favicon.svg',
+    },
+  };
+}
 
 export async function generateStaticParams() {
   return locales.map((lang) => ({ lang }));

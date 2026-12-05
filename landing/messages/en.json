@@ -1,6 +1,7 @@
 {
   "Metadata": {
-    "description": "Install reusable agent skills, manage them with sb-kit, or scaffold a Next.js and Hono project."
+    "title": "sb-kit – Agent Skills & Workflows for AI Coding Agents",
+    "description": "Install ready-made agent skills for planning, debugging, review and docs. A workflow toolkit for Claude Code and AI coding agents: npx sb-kit install."
   },
   "Header": {
     "home": "sb-kit home",

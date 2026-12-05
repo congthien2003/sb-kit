@@ -1,6 +1,7 @@
 {
   "Metadata": {
-    "description": "Cài và quản lý skill cho coding agent bằng sb-kit, hoặc khởi tạo dự án Next.js và Hono."
+    "title": "sb-kit – Agent Skills & Workflow cho AI Coding Agent",
+    "description": "Cài sẵn agent skills để lập kế hoạch, tìm lỗi, review và viết tài liệu. Bộ công cụ workflow cho Claude Code và AI coding agent: npx sb-kit install."
   },
   "Header": {
     "home": "Trang chủ sb-kit",
