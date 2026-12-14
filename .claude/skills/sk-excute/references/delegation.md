@@ -1,5 +1,7 @@
 # Optional delegation
 
+Applies only when the user explicitly requests a scout, researcher, or worker role. The short sk-excute workflow does not read this file otherwise.
+
 Read only when dispatching a scout, researcher, or worker. Inline work remains the default. These rules supplement, not replace, the main workflow's approvals and permissions.
 
 ## Roles and contracts

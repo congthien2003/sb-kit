@@ -1,6 +1,6 @@
 # sb-kit
 
-CLI cài đặt bộ agent skills được đóng gói sẵn vào project hiện tại. Skills luôn được cài vào `.agents/skills`; bạn có thể chọn cài thêm cho Claude Code vào `.claude/skills`. Chế độ mặc định giữ nguyên skill đã tồn tại; **Replace selected** chỉ thay những skill được chọn. Core kit gồm `$sk-excute` cho workflow inline-first có evidence và approval gates, cùng các role contracts hỗ trợ scout, researcher và worker tùy chọn. Agent chính giữ ownership từ spec, plan/todo đến implementation và final review. `$sk-create-skill` là công cụ nội bộ trong checkout để tạo/cải thiện skill SaboKit, không thuộc npm package hoặc installer.
+CLI cài đặt bộ agent skills được đóng gói sẵn vào project hiện tại. Skills luôn được cài vào `.agents/skills`; bạn có thể chọn cài thêm cho Claude Code vào `.claude/skills`. Chế độ mặc định giữ nguyên skill đã tồn tại; **Replace selected** chỉ thay những skill được chọn. Core kit gồm `$sk-excute` cho workflow ngắn dành cho task nhỏ: hiểu yêu cầu, đọc code liên quan, duyệt spec, duyệt todo, triển khai, rồi review và chạy build/test khi được phép. Ba role vẫn được đóng gói, nhưng workflow này không gọi chúng trừ khi bạn yêu cầu rõ role đó. `$sk-create-skill` là công cụ nội bộ trong checkout để tạo/cải thiện skill SaboKit, không thuộc npm package hoặc installer.
 
 ## Prerequisites
 
@@ -17,7 +17,7 @@ npx sb-kit install
 
 Sau khi chạy lệnh, CLI hiển thị trực tiếp toàn bộ skill có thể cài trong một danh sách checkbox. Chọn một hoặc nhiều skill rồi tiếp tục.
 
-CLI bắt buộc chọn ít nhất một skill. Khi chọn `$sk-excute`, installer tự thêm đủ ba role skills `sk-excute-explorer`, `sk-excute-researcher`, và `sk-excute-implementer` vào selection. Bản đã có được giữ nguyên trong **Install missing only**; các role được chọn vẫn được mirror nếu bạn chọn cài cho Claude Code. Required companions còn thiếu được đề nghị riêng; chỉ thêm sau khi bạn xác nhận **Yes** (mặc định **No**). Decline giữ selection và cảnh báo chức năng thiếu; cancel dừng trước copy. Sau selection, chọn cách xử lý skill đã tồn tại:
+CLI bắt buộc chọn ít nhất một skill. Khi chọn `$sk-excute`, installer tự thêm đủ ba role skills `sk-excute-explorer`, `sk-excute-researcher`, và `sk-excute-implementer` vào selection. Workflow ngắn không gọi ba role này trừ khi bạn yêu cầu rõ. Bản đã có được giữ nguyên trong **Install missing only**; các role được chọn vẫn được mirror nếu bạn chọn cài cho Claude Code. Required companions còn thiếu được đề nghị riêng; chỉ thêm sau khi bạn xác nhận **Yes** (mặc định **No**). Decline giữ selection và cảnh báo chức năng thiếu; cancel dừng trước copy. Sau selection, chọn cách xử lý skill đã tồn tại:
 
 1. **Install missing only** — mặc định; giữ folder skill hiện có và báo `Skipped`.
 2. **Replace selected** — chỉ thay đúng các skill đã checkbox, báo `Replaced`; skill không chọn không bị ảnh hưởng.
@@ -67,7 +67,7 @@ Thêm `--claude` để mirror cùng bộ core skills vào `.claude/skills`:
 npx sb-kit create next-hono my-app --claude
 ```
 
-CLI chỉ tạo base project có thể mở bằng coding agent. PostgreSQL, Drizzle, auth, same-origin proxy, module conventions và R2 tùy chọn được `$sk-start-next-hono` cấu hình ở bước sau, sau khi agent inspect source và bạn approve plan. CLI vẫn bootstrap Hono trên Node.js; skill giữ Node.js mặc định hoặc chuyển server hiện có sang Cloudflare Workers khi bạn chọn và duyệt kế hoạch. Chọn Workers cho backend không bắt buộc đổi nơi deploy Next.js. Bootstrap cũng cài trọn bộ role contracts của `$sk-excute`; agent chính triển khai inline mặc định và chỉ dùng native sub-agents khi có nhu cầu cụ thể.
+CLI chỉ tạo base project có thể mở bằng coding agent. PostgreSQL, Drizzle, auth, same-origin proxy, module conventions và R2 tùy chọn được `$sk-start-next-hono` cấu hình ở bước sau, sau khi agent inspect source và bạn approve plan. CLI vẫn bootstrap Hono trên Node.js; skill giữ Node.js mặc định hoặc chuyển server hiện có sang Cloudflare Workers khi bạn chọn và duyệt kế hoạch. Chọn Workers cho backend không bắt buộc đổi nơi deploy Next.js. Bootstrap cũng cài trọn bộ role contracts của `$sk-excute`. Workflow ngắn triển khai inline và không gọi các role đó trừ khi bạn yêu cầu rõ; task không nhỏ thì dừng và hỏi tách.
 
 Để chọn backend Workers, thêm yêu cầu này khi gọi skill:
 
@@ -100,16 +100,13 @@ Before modifying files, present a concise file-scoped plan and wait for my
 approval. Follow the repository AGENTS.md. Do not commit code. Do not run
 build, test, lint, or verification commands unless I explicitly allow them.
 
-The installed sk-excute workflow is inline-first. The main agent owns the
-spec, risk-sized plan/todos, implementation, integration, and final review.
-Obtain my approval for the spec, then for the plan the main agent has
-self-reviewed, before edits.
-Only scout, researcher, and worker roles may be dispatched.
-Use scout/researcher only for concrete missing evidence within permissions.
-The worker is optional and receives authorized approved tasks with exclusive
-file ownership. The main agent reviews its changed files after handback.
-If an authorized worker is unavailable or fails, disclose status and ask
-before takeover.
+The installed sk-excute workflow is a short inline path for small tasks.
+The main agent owns the spec, todo plan, implementation, and final review.
+Obtain my approval for the spec, then for the plan, before edits.
+Do not dispatch scout, researcher, or worker roles unless I explicitly request one.
+If the task is not small, stop and ask to split it.
+After implementation, review the diff. If I have not allowed build, test, or
+verification commands, report those checks as Not run and give me the commands.
 ```
 
 ## Usage
@@ -129,7 +126,7 @@ Luồng cài đặt:
 3. Bạn chọn **Install missing only** hoặc **Replace selected**; mode này chỉ tác động những skill đã chọn.
 4. CLI cài selection vào `.agents/skills`, rồi bạn chọn **No** hoặc **Yes** ở prompt Claude Code. Khi chọn **Yes**, CLI áp dụng cùng selection và conflict mode từ source `.agents/skills` sang `.claude/skills`.
 
-`$sk-excute` triển khai inline mặc định và chỉ cho phép các role `scout`, `researcher`, `worker` khi host hỗ trợ. Không bundled orchestrator, CLI delegation hay dependency riêng. Scout/researcher chỉ giải quyết câu hỏi còn thiếu; external research phải tuân thủ consent, offline và privacy policy. Không mặc định dispatch reviewer sub-agent: bạn review spec, agent chính tự review plan một lượt và sửa findings trước khi bạn approve. Worker không khả dụng hoặc thất bại phải báo status/partial changes và xin phép trước khi agent chính takeover; không đổi ownership âm thầm. Role được map theo chức năng (scout = explore/search lấy thông tin, worker = triển khai code, researcher = tra cứu bên ngoài), không theo tên agent của host; sub-agent nên chạy model rẻ hơn main như Haiku, Luna-6 hoặc DeepSeek V4.1.
+`$sk-excute` là workflow ngắn cho task nhỏ: hiểu yêu cầu, đọc code liên quan, viết spec, chờ bạn duyệt, lập todo, chờ bạn duyệt, triển khai inline, rồi review diff và chạy build/test khi project cho phép. Nếu project hoặc bạn cấm lệnh, agent ghi `Not run` và đưa lệnh, không coi source review là test đã pass. Task không nhỏ thì dừng và hỏi tách. Installer vẫn tự kèm ba role, nhưng workflow không gọi chúng trừ khi bạn yêu cầu rõ role đó.
 
 Ví dụ cấu trúc sau khi dùng lựa chọn mặc định **No**:
 
@@ -153,10 +150,10 @@ Từ **v3.0.0**, `herdr-orchestra` không còn được đóng gói hoặc hiể
 
 | Skill | Mục đích |
 | --- | --- |
-| `sk-excute` | Inline-first từ yêu cầu ban đầu, spec và plan/todo co giãn theo rủi ro low/medium; hai approval gates, tự review plan, triển khai rồi review/sửa findings; advisor và worker tùy chọn; không tự commit. |
-| `sk-excute-explorer` | Contract cho scout read-only, trả evidence về code/tài liệu local còn thiếu; tái sử dụng packet cho spec/plan, không bắt buộc scout lại. |
-| `sk-excute-researcher` | Researcher trả citations cho câu hỏi public external cần thiết, tuân thủ consent/privacy và ưu tiên primary source đúng version. |
-| `sk-excute-implementer` | Contract cho worker tùy chọn: triển khai nhóm task đã duyệt, giữ exclusive file ownership rồi handback để agent chính review/integrate; không commit. |
+| `sk-excute` | Workflow ngắn cho task nhỏ: hiểu yêu cầu, đọc code liên quan, duyệt spec, duyệt todo, triển khai, rồi review và chạy build/test khi được phép. Task không nhỏ thì dừng và hỏi tách. Không tự commit và không gọi role trừ khi bạn yêu cầu rõ. |
+| `sk-excute-explorer` | Contract scout read-only khi bạn yêu cầu rõ role này. Workflow ngắn của `$sk-excute` không tự dispatch. |
+| `sk-excute-researcher` | Contract researcher cho câu hỏi public external khi bạn yêu cầu rõ role này. Workflow ngắn không tự dispatch. |
+| `sk-excute-implementer` | Contract worker cho nhóm task đã duyệt khi bạn yêu cầu rõ role này. Workflow ngắn không tự dispatch và không tự commit. |
 | `sk-visualizer` | Biến prompt, spec, đề xuất, báo cáo, plan hoặc tài liệu kỹ thuật thành một trang HTML đọc tuần tự từ trên xuống. Dùng chung một khung, mỗi loại có bộ mục dẫn đường; bám sát tài liệu nguồn, chỉ tra cứu internet có giới hạn khi cần bổ sung hoặc khi tài liệu kỹ thuật chỉ có chủ đề. |
 | `sk-doc` | Sinh một Markdown document từ codebase, gồm README, API docs, changelog hoặc usage guide. |
 | `sk-explain` | Giải thích source code, flow, state transition và các nhánh xử lý dựa trên file references. |
@@ -168,23 +165,21 @@ Từ **v3.0.0**, `herdr-orchestra` không còn được đóng gói hoặc hiể
 
 `sk-create-skill` và `skill-creator` chỉ được giữ trong checkout của repository để phục vụ tác vụ nội bộ; chúng không thuộc catalog, picker hay npm package của sb-kit. Không dùng `sb-kit install` để phân phối hoặc cài hai skill này.
 
-`$sk-excute` nhận yêu cầu ban đầu, không cần spec/plan có sẵn: điều tra code và tài liệu liên quan → viết spec với acceptance IDs → bạn approve spec → đọc bổ sung implementation details còn thiếu hoặc đã thay đổi → lập plan/todo checklist → agent chính tự review một lượt và sửa findings → bạn approve plan → triển khai inline → review changes, sửa findings trong scope và review lại vùng bị ảnh hưởng → bàn giao evidence và phần chưa verify. Low dùng spec/checklist ngắn; medium bổ sung contracts, dependencies và edge cases cần thiết. Đánh giá theo rủi ro, không chỉ số file; cả hai vẫn giữ đủ hai approval gates. Không scan lại repo hoặc gọi scout lần hai mặc định; đổi scope/behavior phải duyệt lại spec.
+`$sk-excute` nhận yêu cầu ban đầu, không cần spec/plan có sẵn. Agent nhắc lại việc cần làm, đọc phần code liên quan, viết spec ngắn với acceptance ID, rồi dừng để bạn duyệt. Sau đó lập todo theo file hoặc symbol và dừng lần nữa. Chỉ sau hai lần duyệt mới sửa file. Cuối cùng review diff, chạy build và test có sẵn nếu được phép, sửa lỗi trong scope và chạy lại check bị fail. Lệnh bị cấm hoặc không có thì ghi `Not run`.
 
-Trong lúc lên spec/plan, agent có thể hỏi advisor sẵn có và dùng được trong session cho trade-off hoặc rủi ro quan trọng, theo policy của host. Advisor không thay thế self-review hay user approval; nếu không khả dụng thì tiếp tục inline hoặc hỏi user khi thiếu quyết định quan trọng. Chi tiết delegation được đọc khi cần từ `sk-excute/references/delegation.md` và role contract tương ứng. Sau khi sửa findings trong plan, agent kiểm tra lại các mục bị ảnh hưởng; không trình plan như đã sẵn sàng duyệt khi còn blocker mà phải nêu quyết định cần giải quyết. Findings vượt scope phải xin duyệt; không báo hoàn tất khi còn blocker.
-
-Worker chỉ được dùng khi allocation đã được cho phép trong plan hoặc bạn chấp thuận sau đó. Giao một nhóm task liên quan cùng file scope, dependencies và acceptance criteria, không spawn theo từng todo hay gửi toàn lịch sử. Agent chính không sửa chồng file khi worker đang giữ ownership; sau handback, agent chính đọc files/diff và có thể sửa lỗi trong scope inline. Giữ nguyên tên packaged skills explorer/implementer để tương thích catalog; chúng là contract cho native scout/worker, không phải agent types bổ sung. Chỉ chạy verification được cho phép, công khai checks chưa chạy và không coi source review là runtime proof hoặc số đo tiết kiệm token.
+Auth, phân quyền, dữ liệu phá hủy, migration, nhiều consumer hoặc đổi kiến trúc không đi tiếp workflow này. Agent dừng sau bước hiểu yêu cầu và hỏi tách task. `references/delegation.md` chỉ dùng khi bạn yêu cầu rõ một role. Ba skill role vẫn nằm trong catalog để tương thích cài đặt, không phải bước mặc định.
 
 Ví dụ bắt đầu từ yêu cầu, chưa cần spec/plan có sẵn:
 
 ```text
 $sk-excute Bổ sung trạng thái rỗng cho danh sách sản phẩm theo component hiện có.
-Đọc code và tài liệu liên quan, đề xuất spec để tôi duyệt trước khi lên plan.
-Không tự commit hoặc chạy test/verify.
+Đọc code liên quan, đề xuất spec để tôi duyệt trước khi lên todo.
+Không tự commit. Nếu tôi chưa cho phép build hoặc test, ghi Not run và đưa lệnh.
 ```
 
 Ví dụ skills mới: `$sk-debug Tìm nguyên nhân lỗi API, chỉ đọc source, không chạy lệnh.` và `$sk-review-diff Review staged diff, không sửa hoặc verify.` Cả hai mặc định trả report trong chat; muốn patch phải dùng `$sk-excute` và duyệt spec/plan.
 
-`sk-excute-fast` không còn được đóng gói. Dùng `$sk-excute` cho cả task nhỏ và lớn; installer không xóa bản fast đã cài trong project.
+`sk-excute-fast` không còn được đóng gói. Dùng `$sk-excute` cho task nhỏ; task không nhỏ thì dừng và hỏi tách. Installer không xóa bản fast đã cài trong project.
 
 ### Supporting skills
 

@@ -1,6 +1,6 @@
 ---
 name: sk-excute-implementer
-description: Implement an authorized approved task or coherent task group as the optional worker role for sk-excute. Use only with an approved plan slice, explicit file ownership, and allowed verification; return changed-file evidence and hand ownership back to the main agent.
+description: Implement an authorized approved task or coherent task group as the optional worker role for sk-excute. The short sk-excute workflow does not dispatch this role; use it only when the user explicitly asks for this role. Use only with an approved plan slice, explicit file ownership, and allowed verification; return changed-file evidence and hand ownership back to the main agent.
 ---
 
 # sk-excute-implementer

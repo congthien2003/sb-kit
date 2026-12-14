@@ -95,28 +95,28 @@
       "complete": "Workflow complete.",
       "steps": {
         "investigate": {
-          "title": "Read the existing code",
-          "description": "Trace the affected code and gather evidence."
+          "title": "Understand and read",
+          "description": "Restate the request and read only the code it affects."
         },
         "spec": {
           "title": "Write the spec",
-          "description": "Describe what should change and define the acceptance criteria."
+          "description": "Describe the change, its limits, and the acceptance criteria."
         },
         "approveSpec": {
           "title": "You approve the spec",
           "description": "Confirm the behavior and scope before planning."
         },
         "plan": {
-          "title": "Draft the plan and checklist",
-          "description": "Identify the files to change and review the order of work."
+          "title": "Write the todo plan",
+          "description": "List the files to change and the check that closes each item."
         },
         "approvePlan": {
           "title": "You approve the plan",
           "description": "Review the proposed changes before implementation starts."
         },
         "deliver": {
-          "title": "Implement, review, and hand off",
-          "description": "Make the approved changes, review the diff, and report the result."
+          "title": "Implement and verify",
+          "description": "Make the approved changes, review the diff, and run build and test only if allowed."
         }
       }
     },

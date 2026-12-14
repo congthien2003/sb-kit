@@ -95,28 +95,28 @@
       "complete": "Đã chạy hết quy trình.",
       "steps": {
         "investigate": {
-          "title": "Đọc code hiện tại",
-          "description": "Lần theo phần code liên quan và thu thập thông tin."
+          "title": "Hiểu và đọc code",
+          "description": "Nhắc lại yêu cầu và chỉ đọc phần code liên quan."
         },
         "spec": {
           "title": "Viết spec",
-          "description": "Mô tả thay đổi cần làm và đặt tiêu chí chấp nhận."
+          "description": "Mô tả thay đổi, giới hạn và tiêu chí chấp nhận."
         },
         "approveSpec": {
           "title": "Bạn duyệt spec",
           "description": "Xác nhận hành vi và phạm vi trước khi lập kế hoạch."
         },
         "plan": {
-          "title": "Lập plan và checklist",
-          "description": "Xác định các file cần sửa và rà lại thứ tự thực hiện."
+          "title": "Lập todo",
+          "description": "Liệt kê file cần sửa và check kết thúc từng mục."
         },
         "approvePlan": {
           "title": "Bạn duyệt plan",
           "description": "Xem lại các thay đổi dự kiến trước khi agent bắt đầu sửa code."
         },
         "deliver": {
-          "title": "Triển khai, rà soát và bàn giao",
-          "description": "Thực hiện thay đổi đã duyệt, rà lại diff và báo cáo kết quả."
+          "title": "Triển khai và verify",
+          "description": "Sửa theo plan đã duyệt, rà diff, rồi chạy build và test chỉ khi được phép."
         }
       }
     },

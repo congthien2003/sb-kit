@@ -1,6 +1,6 @@
 ---
 name: sk-excute-explorer
-description: Supply bounded read-only repository evidence as the scout role for sk-excute. Use only when a concrete code or local-document question is unanswered; return reusable evidence for the main agent's spec or plan without repeating a full scan.
+description: Supply bounded read-only repository evidence as the scout role for sk-excute. The short sk-excute workflow does not dispatch this role; use it only when the user explicitly asks for this role. Use only when a concrete code or local-document question is unanswered; return reusable evidence for the main agent's spec or plan without repeating a full scan.
 ---
 
 # sk-excute-explorer

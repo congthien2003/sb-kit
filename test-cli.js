@@ -1146,13 +1146,14 @@ try {
   assertVisualizerReferences(defaultCreate.target, ".agents");
   assert.ok(!fs.existsSync(path.join(defaultCreate.target, ".claude")));
   assert.ok(defaultCreate.handoff.includes("$sk-start-next-hono"));
-  assert.match(defaultCreate.handoff, /workflow is inline-first/);
-  assert.match(defaultCreate.handoff, /main agent owns the\s+spec, detailed plan\/todos/);
-  assert.match(defaultCreate.handoff, /approval for the spec, then for the plan the main agent has\s+self-reviewed/);
-  assert.match(defaultCreate.handoff, /Only scout, researcher, and worker roles/);
-  assert.match(defaultCreate.handoff, /worker is optional and receives authorized approved\s+tasks/);
-  assert.match(defaultCreate.handoff, /main agent reviews its changed files after handback/);
-  assert.match(defaultCreate.handoff, /ask\s+before takeover/);
+  assert.match(defaultCreate.handoff, /short inline path for small tasks/);
+  assert.match(defaultCreate.handoff, /owns the\s+spec, todo plan, implementation, and final review/);
+  assert.match(defaultCreate.handoff, /approval for the spec, then for the plan, before edits/);
+  assert.match(defaultCreate.handoff, /Do not dispatch scout, researcher, or worker roles unless I explicitly request one/);
+  assert.match(defaultCreate.handoff, /stop and ask to split it/);
+  assert.match(defaultCreate.handoff, /report those checks as Not run/);
+  assert.doesNotMatch(defaultCreate.handoff, /self-reviewed/);
+  assert.doesNotMatch(defaultCreate.handoff, /Only scout, researcher, and worker roles may be dispatched/);
   assert.doesNotMatch(defaultCreate.handoff, /choose Inline or Sub-agent/i);
   assert.ok(defaultCreate.logs.join("\n").includes("$sk-start-next-hono"));
 

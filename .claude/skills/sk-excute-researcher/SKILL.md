@@ -1,6 +1,6 @@
 ---
 name: sk-excute-researcher
-description: Investigate a concrete, decision-relevant public external question as the researcher role for sk-excute and return version-aware cited evidence. Use when the task needs external information and user, repository, and host permissions allow it.
+description: Investigate a concrete, decision-relevant public external question as the researcher role for sk-excute and return version-aware cited evidence. The short sk-excute workflow does not dispatch this role; use it only when the user explicitly asks for this role. Use when the task needs external information and user, repository, and host permissions allow it.
 ---
 
 # sk-excute-researcher
