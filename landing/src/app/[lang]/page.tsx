@@ -5,9 +5,12 @@ import type { Locale } from '@/config/site';
 import { siteConfig } from '@/config/site';
 import ApproachSection from '@/components/sections/ApproachSection';
 import ContactSection from '@/components/sections/ContactSection';
+import FaqSection from '@/components/sections/FaqSection';
 import FeatureSection from '@/components/sections/FeatureSection';
 import HeroSection from '@/components/sections/HeroSection';
 import SkillExamplesSection from '@/components/sections/SkillExamplesSection';
+import { serializeJsonLd } from '@/lib/json-ld';
+import { buildSoftwareApplicationJsonLd } from '@/lib/seo';
 
 type PageProps = {
   params: Promise<{ lang: string }>;
@@ -19,7 +22,7 @@ export async function generateMetadata({
   const { lang } = await params;
   const locale: Locale = lang === 'vi' ? 'vi' : 'en';
   const t = await getTranslations({ locale, namespace: 'Metadata' });
-  const title = siteConfig.name;
+  const title = t('title');
   const description = t('description');
   const previewImage = {
     url: new URL('/social-preview.png', siteConfig.url),
@@ -59,13 +62,23 @@ export async function generateMetadata({
 export default async function Home({ params }: PageProps) {
   const { lang } = await params;
   const locale: Locale = lang === 'vi' ? 'vi' : 'en';
+  const t = await getTranslations({ locale, namespace: 'Metadata' });
 
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: serializeJsonLd(
+            buildSoftwareApplicationJsonLd(locale, t('description')),
+          ),
+        }}
+      />
       <HeroSection />
       <FeatureSection />
       <SkillExamplesSection />
       <ApproachSection />
+      <FaqSection />
       <ContactSection lang={locale} />
     </>
   );

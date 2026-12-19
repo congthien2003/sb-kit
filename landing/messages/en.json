@@ -1,6 +1,7 @@
 {
   "Metadata": {
-    "description": "Install reusable agent skills, manage them with sb-kit, or scaffold a Next.js and Hono project."
+    "title": "sb-kit – Agent Skills & Workflows for AI Coding Agents",
+    "description": "Install ready-made agent skills for planning, debugging, review and docs. A workflow toolkit for Claude Code and AI coding agents: npx sb-kit install."
   },
   "Header": {
     "home": "sb-kit home",
@@ -18,7 +19,7 @@
   "Landing": {
     "Hero": {
       "eyebrow": "The CLI for coding agent skills",
-      "title": "Give your agents a workflow.",
+      "title": "Give your coding agents a workflow.",
       "description": "Install skills for planning, debugging, review, and documentation. Pick the workflows your project needs, or start a new app with Next.js and Hono.",
       "primaryCta": "Get started",
       "dockInstruction": "Select a module to explore its workflow.",
@@ -78,6 +79,28 @@
         "example": "Example skill selection",
         "selected": "selected",
         "unselected": "not selected"
+      }
+    },
+    "Faq": {
+      "eyebrow": "FAQ",
+      "title": "Agent skills, explained.",
+      "items": {
+        "what": {
+          "question": "What are agent skills?",
+          "answer": "Agent skills are packaged instructions, rules and scripts that teach a coding agent a repeatable workflow, such as planning a change, debugging an error or reviewing a diff. Each skill lives in its own folder with a SKILL.md file."
+        },
+        "install": {
+          "question": "How do I install agent skills with sb-kit?",
+          "answer": "Run npx sb-kit install in your project and pick skills from a checklist. They are installed in .agents/skills and can also be mirrored to .claude/skills for Claude Code. Skills that already exist are kept unless you choose Replace selected."
+        },
+        "agents": {
+          "question": "Which coding agents does it work with?",
+          "answer": "Any agent that reads skills from .agents/skills, and Claude Code through .claude/skills or the sb-kit Claude Code plugin."
+        },
+        "workflow": {
+          "question": "What does an agent workflow look like?",
+          "answer": "For example, sk-excute investigates your code, writes a spec you approve, drafts a plan you approve, then implements the change, reviews the diff and hands off the result."
+        }
       }
     }
   },

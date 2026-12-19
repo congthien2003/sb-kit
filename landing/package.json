@@ -20,7 +20,9 @@
     "typecheck": "tsc --noEmit",
     "check": "npm run lint && npm run typecheck",
     "verify": "npm run check && npm run build",
-    "deploy": "npm run build && npm run start"
+    "deploy": "npm run build && npm run start",
+    "seo:check": "node scripts/check-seo.mjs",
+    "seo:check:unit": "node --experimental-strip-types scripts/check-json-ld.mjs"
   },
   "dependencies": {
     "@hookform/resolvers": "^5.2.2",

@@ -831,6 +831,8 @@ body {
   margin-top: 32px;
 }
 
+.kit-faq-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
 .kit-card,
 .kit-contact,
 .kit-contact-form {
@@ -975,7 +977,8 @@ body {
   .kit-hero-grid,
   .kit-section-heading,
   .kit-workflow,
-  .kit-feature-grid { grid-template-columns: minmax(0, 1fr); }
+  .kit-feature-grid,
+  .kit-faq-grid { grid-template-columns: minmax(0, 1fr); }
 
   .kit-section-heading { gap: 4px; }
   .kit-footer-inner { align-items: start; flex-direction: column; }
