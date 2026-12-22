@@ -710,7 +710,7 @@ assert.ok(
   "template must keep the COMPONENTS comment SKILL.md removes",
 );
 
-const NEW_SKILLS_WITH_EVALS = ["sk-debug", "sk-review-diff", "sk-idea-to-docs"];
+const NEW_SKILLS_WITH_EVALS = ["sk-debug", "sk-review-diff", "sk-idea-to-docs", "sk-team"];
 for (const skill of NEW_SKILLS_WITH_EVALS) {
   const source = path.join(__dirname, ".agents", "skills", skill);
   const instructions = fs.readFileSync(path.join(source, "SKILL.md"), "utf8");
@@ -733,6 +733,51 @@ for (const skill of NEW_SKILLS_WITH_EVALS) {
     }
   });
 }
+
+function testTeamPreflight() {
+  const script = path.join(SKILLS_DIR, "sk-team", "scripts", "preflight.js");
+  const bin = fs.mkdtempSync(path.join(os.tmpdir(), "sb-kit-team-"));
+  const fake = (name, pass = true) => {
+    const windows = process.platform === "win32";
+    const code = pass ? 0 : 1;
+    const contents = windows
+      ? `@echo off\r\necho ${name} 1.0\r\nexit /b ${code}\r\n`
+      : `#!/bin/sh\necho "${name} 1.0"\nexit ${code}\n`;
+    fs.writeFileSync(path.join(bin, windows ? `${name}.cmd` : name), contents, { mode: 0o755 });
+  };
+  const runPreflight = (herdrEnv) => {
+    const env = Object.fromEntries(Object.entries(process.env).filter(([key]) => !/^(path|herdr_.*)$/i.test(key)));
+    const result = spawnSync(process.execPath, [script], {
+      cwd: bin,
+      encoding: "utf8",
+      env: { ...env, PATH: bin, TMPDIR: bin, TEMP: bin, TMP: bin, ...(herdrEnv ? { HERDR_ENV: "1" } : {}) },
+    });
+    assert.ifError(result.error);
+    return { status: result.status, report: parseJson(result.stdout, "sk-team preflight") };
+  };
+  try {
+    const none = runPreflight();
+    assert.strictEqual(none.status, 1);
+    assert.deepStrictEqual(none.report.problems.map(({ tool }) => tool), ["pi", "herdr"]);
+    assert.ok(none.report.problems.every(({ install }) => install));
+    assert.ok(!none.report.runDir);
+    fake("pi");
+    const noHerdr = runPreflight();
+    assert.strictEqual(noHerdr.status, 1);
+    assert.deepStrictEqual(noHerdr.report.problems.map(({ tool }) => tool), ["herdr"]);
+    fake("herdr");
+    const outside = runPreflight();
+    assert.strictEqual(outside.status, 0);
+    assert.strictEqual(outside.report.transport, "pi-cli");
+    assert.ok(fs.existsSync(outside.report.runDir));
+    const inside = runPreflight(true);
+    assert.strictEqual(inside.report.transport, "herdr");
+    assert.match(inside.report.warnings.join(" "), /herdr integration install pi/);
+  } finally {
+    fs.rmSync(bin, { recursive: true, force: true });
+  }
+}
+testTeamPreflight();
 
 const categorized = categorizedSkills(PACKAGED_SKILLS);
 const pickerOptions = categoryOptions(PACKAGED_SKILLS);
@@ -807,7 +852,7 @@ assert.strictEqual(packageLock.version, packageMetadata.version);
 assert.strictEqual(packageLock.packages[""].version, packageMetadata.version);
 assert.ok(changelogSource.includes(`## [${packageMetadata.version}] - `));
 assert.match(changelogSource, /Promote `sk-review-diff` to core/);
-assert.match(readmeSource, /Catalog chính thức có \*\*15 skills\*\*, gồm \*\*12 core\*\* và \*\*3 supporting\*\*/);
+assert.match(readmeSource, /Catalog chính thức có \*\*16 skills\*\*, gồm \*\*12 core\*\* và \*\*4 supporting\*\*/);
 assert.deepStrictEqual(
   [...readmeSource.matchAll(/^\| `([^`]+)` \|/gm)].map(([, name]) => name).sort(),
   PACKAGED_SKILLS,

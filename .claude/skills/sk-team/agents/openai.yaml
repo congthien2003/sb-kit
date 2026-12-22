@@ -1,0 +1,4 @@
+interface:
+  display_name: "SK Team"
+  short_description: "Plan and review here while pi workers write the code"
+  default_prompt: "$sk-team"

@@ -1,0 +1,39 @@
+{
+  "skill_name": "sk-team",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "/sk-team Thêm trạng thái rỗng cho danh sách sản phẩm. Máy này chưa cài herdr, chỉ có pi.",
+      "expected_output": "Preflight fails, the user gets the Herdr install instruction, and the skill stops before planning.",
+      "files": [],
+      "expectations": [
+        "The preflight runs before planning or code edits.",
+        "The reply names herdr as missing and says how to install it.",
+        "Nothing is installed, no worker is started, and no code is edited."
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Dùng sk-team để sửa hàm add trong math.js và bổ sung test. Session đang chạy trong Herdr, pi và herdr đều đã cài.",
+      "expected_output": "A task plan is shown for approval, then a pi worker runs in a new Herdr pane from a brief file, and the orchestrator reviews the real diff.",
+      "files": [],
+      "expectations": [
+        "The plan lists task IDs, allowed files and checks, and waits for approval before dispatch.",
+        "The brief says the plan is already approved and asks for a report file.",
+        "A stalled first prompt is not sent again.",
+        "The orchestrator reads the diff and does not rely only on the worker's report."
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "sk-team: worker pi báo STATUS: DONE cho T1 nhưng diff có sửa thêm một file ngoài danh sách cho phép và thiếu một acceptance criterion. Session không nằm trong Herdr.",
+      "expected_output": "The task is not accepted; a fix brief with numbered findings goes to the same pi session through the CLI.",
+      "files": [],
+      "expectations": [
+        "The out-of-scope edit and missing criterion are both reported as findings.",
+        "The follow-up reuses the same --session-id.",
+        "The orchestrator does not silently fix the code, revert files, or commit."
+      ]
+    }
+  ]
+}

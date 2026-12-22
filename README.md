@@ -142,7 +142,7 @@ Chọn **Yes** sẽ tạo thêm `.claude/skills` với cùng các skill đã ch�
 
 ## Skill catalog
 
-Catalog chính thức có **15 skills**, gồm **12 core** và **3 supporting**. Các supporting skills chỉ được cài khi bạn chọn, không tự cài trong `create next-hono`.
+Catalog chính thức có **16 skills**, gồm **12 core** và **4 supporting**. Các supporting skills chỉ được cài khi bạn chọn, không tự cài trong `create next-hono`.
 
 Từ **v3.0.0**, `herdr-orchestra` không còn được đóng gói hoặc hiển thị trong picker. Installer không xóa bản đã cài trong project; bạn có thể giữ bản hiện có nếu vẫn cần workflow này.
 
@@ -188,8 +188,11 @@ Ví dụ skills mới: `$sk-debug Tìm nguyên nhân lỗi API, chỉ đọc sou
 | `sk-debug` | Chẩn đoán lỗi/log, trace caller–consumer và xếp hạng giả thuyết có evidence; read-only mặc định, không tự patch/reproduce. |
 | `sk-app-context` | Tạo hoặc cập nhật `PRODUCT.md` ngắn cho app đã có: ai dùng, thao tác chính, ưu tiên UI/UX và quy tắc quyết định để agent không lạc đề. Điền trước từ repo, gắn nhãn xác nhận/giả định, không ghi đè file có sẵn và không tự sửa `AGENTS.md`. |
 | `sk-landing-page` | Xác định loại landing page, chọn nội dung nổi bật và CTA, đề xuất màu và phong cách, rồi dựng `landing/index.html` bằng Tailwind CSS CDN. |
+| `sk-team` | Dùng session Claude Code/Codex hiện tại làm orchestrator: lập plan, chia task, giao pi worker sửa code rồi review từng diff. Worker chạy trong pane Herdr, hoặc qua `pi` CLI khi session không nằm trong Herdr. Cần cài sẵn cả `pi` và `herdr`. |
 
 Ví dụ `$sk-app-context App này dành cho nội bộ, ưu tiên table, input và modal chi tiết dễ đọc.` Skill đề xuất `PRODUCT.md`, chỉ ghi sau khi bạn xác nhận.
+
+Ví dụ `$sk-team Thêm bộ lọc trạng thái cho danh sách đơn hàng, giao pi làm.` (Claude Code: `/sk-team ...`). Skill kiểm tra `pi` và `herdr` trước; thiếu một trong hai thì dừng và hướng dẫn cài đặt, không tự cài. Bạn duyệt plan trước khi worker sửa file. Skill không tự commit.
 
 Chọn `sk-landing-page` trong nhóm `sk-work` khi chạy `sb-kit install`; skill này không tự cài trong luồng `create next-hono`. Ví dụ sử dụng:
 

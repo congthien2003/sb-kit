@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+### Added
+
+- Add supporting `sk-team`: the current Claude Code or Codex session plans, splits and reviews work while pi workers edit the code in Herdr panes or through the pi CLI. It checks for `pi` and `herdr` first and stops with install instructions when either is missing.
+
 ## [3.7.0] - 2026-11-26
 
 ### Added
