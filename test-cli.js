@@ -1177,6 +1177,7 @@ try {
 
   assert.strictEqual(rootPackage.name, "my-app");
   assert.strictEqual(rootPackage.packageManager, "pnpm@10.15.0");
+  assert.strictEqual(rootPackage.engines.node, ">=22.12.0");
   assert.strictEqual(rootPackage.scripts.format, "prettier --write .");
   assert.strictEqual(clientPackage.name, "my-app-client");
   assert.strictEqual(serverPackage.name, "my-app-server");

@@ -1,0 +1,4 @@
+interface:
+  display_name: "SK Create Slide"
+  short_description: "Create HTML slide decks or convert PowerPoint files"
+  default_prompt: "$sk-create-slide"

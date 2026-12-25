@@ -27,6 +27,8 @@ Prefer Hyperdrive for PostgreSQL connectivity, but confirm the account/resource 
 
 ## Tooling and entry point
 
+This reference uses Wrangler. Cloudflare now recommends its `cf` CLI for new projects and keeping the CLI an existing project already uses. Default to Wrangler here. If the user prefers `cf`, or the server already has `cloudflare.config.ts`, follow the [Cloudflare CLI documentation](https://developers.cloudflare.com/cf/) for configuration and commands and keep the runtime rules below. Do not configure both.
+
 After approval, add only missing packages. Apply the [dependency security selection rules](setup-guideline.md#dependency-security-selection) to both client and server/tooling: use current official advisory/release and peer/engine evidence, not remembered package pins or old lower-bound ranges. Inspect existing locked versions and get approval for necessary updates. Package names below identify the Hyperdrive baseline; use the approved selected versions when adding them, and do not execute these commands if package operations are forbidden:
 
 ```powershell
@@ -70,14 +72,14 @@ Update root scripts/docs only if they still point to a removed Node command. Do 
 
 ## Wrangler and binding types
 
-Reuse the existing Wrangler file if present; do not create competing TOML/JSON configurations. Otherwise add `server/wrangler.jsonc`. Example shape; replace the illustrative compatibility date with an explicitly selected supported date, never a future date, and replace the Hyperdrive ID before deployment:
+Reuse the existing Wrangler file if present; do not create competing TOML/JSON configurations. Otherwise add `server/wrangler.jsonc`. Example shape; set the compatibility date to the day of setup, never a future date, and replace the Hyperdrive ID before deployment:
 
 ```jsonc
 {
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "project-api",
   "main": "src/index.ts",
-  "compatibility_date": "2025-04-01",
+  "compatibility_date": "<YYYY-MM-DD>",
   "compatibility_flags": ["nodejs_compat"],
   "dev": { "port": 3001 },
   "vars": { "DASHBOARD_ORIGIN": "http://localhost:3000" },
@@ -118,7 +120,7 @@ Use this lifecycle shape only when the approved feature needs a database consume
 ```ts
 import { Client } from "pg";
 import { drizzle, type NodePgDatabase } from "drizzle-orm/node-postgres";
-import * as schema from "./schema";
+import * as schema from "./schema.js";
 
 type RequestDatabase = NodePgDatabase<typeof schema>;
 

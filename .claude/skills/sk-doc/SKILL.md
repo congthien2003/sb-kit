@@ -1,6 +1,6 @@
 ---
 name: sk-doc
-description: Generate a single accurate Markdown document from a codebase. Use when creating or updating a README, API reference, changelog, usage guide, installation guide, or developer documentation from source code, public APIs, types, configuration, scripts, tests, or examples.
+description: Generate a single accurate Markdown document from a codebase. Use when creating or updating a README, API reference, changelog, usage guide, installation guide, or developer documentation from source code, public APIs, types, configuration, scripts, tests, or examples. Use for English or Vietnamese requests such as "write the README", "viết README", or "tạo tài liệu API".
 ---
 
 # Documentation from code
@@ -46,6 +46,7 @@ For a changelog, group evidence-backed entries under `Added`, `Changed`, `Fixed`
 
 ## Output rules
 
+- Write in the user's language unless the target file or repository already uses another one.
 - Write clear Markdown that can stand alone without a build step.
 - Keep the requested scope; do not generate a documentation site or multiple files.
 - Use real commands copied from package scripts or examples only. Mark a command as unverified when it has not been evidenced.

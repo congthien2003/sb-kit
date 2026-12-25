@@ -1,6 +1,6 @@
 ---
 name: sk-landing-page
-description: Plan, create, or update a single-file landing page for an agent skill, SaaS product, GitHub repository, or other offering. Use the brief or repository to identify the page type, choose content highlights and a primary CTA, and propose a color palette and visual style. Build at landing/index.html with Tailwind CSS CDN. For documentation visualizations and multi-page applications, use their dedicated workflows.
+description: Plan, create, or update a single-file landing page for an agent skill, SaaS product, GitHub repository, or other offering. Use the brief or repository to identify the page type, choose content highlights and a primary CTA, and propose a color palette and visual style. Build at landing/index.html with Tailwind CSS CDN. For documentation visualizations and multi-page applications, use their dedicated workflows. Use for English or Vietnamese requests such as "build a landing page", "tạo landing page", or "làm trang giới thiệu".
 ---
 
 # Landing pages

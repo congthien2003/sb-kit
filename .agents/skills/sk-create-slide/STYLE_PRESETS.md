@@ -3,7 +3,6 @@
 Curated visual styles for `sk-create-slide`.
 
 Use this file for:
-- the mandatory viewport-fitting CSS base
 - preset selection and mood mapping
 - CSS gotchas and validation rules
 
@@ -11,158 +10,9 @@ Abstract shapes only. Avoid illustrations unless the user explicitly asks for th
 
 ## Viewport Fit Is Non-Negotiable
 
-Every slide must fully fit in one viewport.
+Every slide must fully fit in one viewport. Too much content means more slides, never scrolling inside a slide.
 
-### Golden Rule
-
-```text
-Each slide = exactly one viewport height.
-Too much content = split into more slides.
-Never scroll inside a slide.
-```
-
-### Density Limits (Configurable)
-
-Pick based on user preference. Default = Moderate if user doesn't specify.
-
-| Slide type | Spacious | Moderate | Dense |
-|------------|--------|-----------|-------|
-| Title slide | 1 heading + 1 subtitle | + optional tagline | + date/author line |
-| Content slide | 2-3 bullets | 4-5 bullets | 5-6 bullets |
-| Feature grid | 2-3 cards | 4 cards | 6 cards max |
-| Code slide | 5-7 lines | 8-10 lines | 10-12 lines |
-| Quote slide | 1 quote + attribution | + context line | 2 quotes |
-
-## Mandatory Base CSS
-
-Copy this block into every generated presentation and then theme on top of it.
-
-```css
-/* ===========================================
-   VIEWPORT FITTING: MANDATORY BASE STYLES
-   =========================================== */
-
-html, body {
-    height: 100%;
-    overflow-x: hidden;
-}
-
-html {
-    scroll-snap-type: y mandatory;
-    scroll-behavior: smooth;
-}
-
-.slide {
-    width: 100vw;
-    height: 100vh;
-    height: 100dvh;
-    overflow: hidden;
-    scroll-snap-align: start;
-    display: flex;
-    flex-direction: column;
-    position: relative;
-}
-
-.slide-content {
-    flex: 1;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    max-height: 100%;
-    overflow: hidden;
-    padding: var(--slide-padding);
-}
-
-:root {
-    --title-size: clamp(1.5rem, 5vw, 4rem);
-    --h2-size: clamp(1.25rem, 3.5vw, 2.5rem);
-    --h3-size: clamp(1rem, 2.5vw, 1.75rem);
-    --body-size: clamp(0.85rem, 1.6vw, 1.2rem);
-    --small-size: clamp(0.75rem, 1.1vw, 0.9rem);
-
-    --slide-padding: clamp(1rem, 4vw, 4rem);
-    --content-gap: clamp(0.5rem, 2vw, 2rem);
-    --element-gap: clamp(0.25rem, 1vw, 1rem);
-}
-
-.card, .container, .content-box {
-    max-width: min(90vw, 1000px);
-    max-height: min(80vh, 700px);
-}
-
-.feature-list, .bullet-list {
-    gap: clamp(0.4rem, 1vh, 1rem);
-}
-
-.feature-list li, .bullet-list li {
-    font-size: var(--body-size);
-    line-height: 1.4;
-}
-
-.grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr));
-    gap: clamp(0.5rem, 1.5vw, 1rem);
-}
-
-img, .image-container {
-    max-width: 100%;
-    max-height: min(50vh, 400px);
-    object-fit: contain;
-}
-
-@media (max-height: 700px) {
-    :root {
-        --slide-padding: clamp(0.75rem, 3vw, 2rem);
-        --content-gap: clamp(0.4rem, 1.5vw, 1rem);
-        --title-size: clamp(1.25rem, 4.5vw, 2.5rem);
-        --h2-size: clamp(1rem, 3vw, 1.75rem);
-    }
-}
-
-@media (max-height: 600px) {
-    :root {
-        --slide-padding: clamp(0.5rem, 2.5vw, 1.5rem);
-        --content-gap: clamp(0.3rem, 1vw, 0.75rem);
-        --title-size: clamp(1.1rem, 4vw, 2rem);
-        --body-size: clamp(0.75rem, 1.2vw, 0.95rem);
-    }
-
-    .nav-dots, .keyboard-hint, .decorative {
-        display: none;
-    }
-}
-
-@media (max-height: 500px) {
-    :root {
-        --slide-padding: clamp(0.4rem, 2vw, 1rem);
-        --title-size: clamp(1rem, 3.5vw, 1.5rem);
-        --h2-size: clamp(0.9rem, 2.5vw, 1.25rem);
-        --body-size: clamp(0.7rem, 1vw, 0.85rem);
-    }
-}
-
-@media (max-width: 600px) {
-    :root {
-        --title-size: clamp(1.25rem, 7vw, 2.5rem);
-    }
-
-    .grid {
-        grid-template-columns: 1fr;
-    }
-}
-
-@media (prefers-reduced-motion: reduce) {
-    *, *::before, *::after {
-        animation-duration: 0.01ms !important;
-        transition-duration: 0.2s !important;
-    }
-
-    html {
-        scroll-behavior: auto;
-    }
-}
-```
+Paste all of [viewport-base.css](viewport-base.css) into every deck, then theme on top of it. Density limits are in `SKILL.md`; use Moderate when the user has no preference.
 
 ## Viewport Checklist
 
@@ -180,7 +30,7 @@ img, .image-container {
 |------|-------------|---------------|
 | Impressed / Confident | Bold Signal, Dark Botanical | Electric Studio, Swiss Modern |
 | Excited / Energized | Creative Voltage, Neon Cyber | Split Pastel, Pastel Geometry |
-| Calm / Focused | Notebook Tabs, Terminal Green | Paper & Ink, Swiss Modern |
+| Calm / Focused | Notebook Tabs, Terminal Green, Midnight Teal | Paper & Ink, Swiss Modern, Warm Studio |
 | Inspired / Moved | Dark Botanical, Vintage Editorial | Pastel Geometry, Paper & Ink |
 
 ## Preset Catalog
@@ -191,7 +41,7 @@ Each preset is tagged **[Dark]** or **[Light]** to match the user's chosen theme
 
 - Vibe: confident, high-impact, keynote-ready
 - Best for: pitch decks, launches, statements
-- Fonts: Archivo Black + Space Grotesk
+- Fonts: Archivo Black + Work Sans
 - Palette: charcoal base, hot orange focal card, crisp white text
 - Signature: oversized section numbers, high-contrast card on dark field
 
@@ -200,7 +50,7 @@ Each preset is tagged **[Dark]** or **[Light]** to match the user's chosen theme
 - Vibe: clean, bold, agency-polished
 - Best for: client presentations, strategic reviews
 - Fonts: Manrope only
-- Palette: white base, black text, saturated cobalt accent
+- Palette: off-white base, black text, saturated cobalt accent
 - Signature: two-panel split and sharp editorial alignment
 
 ### 3. Creative Voltage **[Dark]**
@@ -272,7 +122,7 @@ Each preset is tagged **[Dark]** or **[Light]** to match the user's chosen theme
 - Vibe: minimal, precise, data-forward
 - Best for: corporate, product strategy, analytics
 - Fonts: Archivo + Nunito
-- Palette: white, black, signal red
+- Palette: off-white, black, signal red
 - Signature: visible grids, asymmetry, geometric discipline
 
 ### 12. Paper & Ink **[Light]**
@@ -283,7 +133,7 @@ Each preset is tagged **[Dark]** or **[Light]** to match the user's chosen theme
 - Palette: warm cream, charcoal, crimson accent
 - Signature: pull quotes, drop caps, elegant rules
 
-### 13. Midnight teal **[Dark]**
+### 13. Midnight Teal **[Dark]**
 
 - Vibe: calm, modern, tech-professional
 - Best for: technical reports, architecture overviews, engineering talks

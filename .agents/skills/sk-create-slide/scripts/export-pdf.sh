@@ -183,7 +183,7 @@ const server = createServer((req, res) => {
 
 // Find a free port
 const port = await new Promise((resolve) => {
-  server.listen(0, () => resolve(server.address().port));
+  server.listen(0, '127.0.0.1', () => resolve(server.address().port));
 });
 
 console.log(`  Local server on port ${port}`);
@@ -196,7 +196,7 @@ const page = await browser.newPage({
 });
 
 // Load the presentation
-await page.goto(`http://localhost:${port}/`, { waitUntil: 'networkidle' });
+await page.goto(`http://127.0.0.1:${port}/`, { waitUntil: 'networkidle' });
 
 // Wait for fonts to load
 await page.evaluate(() => document.fonts.ready);
@@ -225,11 +225,11 @@ const screenshotPaths = [];
 
 for (let i = 0; i < slideCount; i++) {
   // Navigate to slide by simulating the presentation's navigation
-  // Most frontend-slides presentations use a currentSlide index and show/hide
+  // Most decks use a currentSlide index and show/hide
   await page.evaluate((index) => {
     const slides = document.querySelectorAll('.slide');
 
-    // Try multiple navigation strategies used by frontend-slides:
+    // Try multiple navigation strategies used by HTML decks:
 
     // Strategy 1: Direct slide manipulation (most common in generated decks)
     slides.forEach((slide, idx) => {

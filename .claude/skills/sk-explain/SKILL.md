@@ -1,6 +1,6 @@
 ---
 name: sk-explain
-description: Explain source-code questions, code paths, business flows, and state transitions with evidence-backed file references; use when someone needs to understand existing code rather than change it.
+description: Explain source-code questions, code paths, business flows, and state transitions with evidence-backed file references; use when someone needs to understand existing code rather than change it, in English or Vietnamese, such as "how does this work", "giải thích code", or "luồng này chạy thế nào".
 ---
 
 # sk-explain
@@ -53,18 +53,16 @@ When the target is code-local, explain the blocks in execution order. For each m
 
 ## Response shape
 
-Use only the sections the evidence needs, normally:
+Respond in the user's language and translate the headings to match. Use only the sections the evidence needs, normally:
 
-- `## Kết luận`
-- `## Phạm vi và evidence status`
+- `## Conclusion`
+- `## Scope and evidence status`
 - `## Flow` or `## Code walkthrough`
 - `## State machine` when warranted
 - `## Branches, errors, and unknowns`
 
 Keep the primary explanation readable and source-grounded. Do not claim that a command, provider interaction, database effect, or end-to-end flow succeeds unless the source or explicitly reported runtime evidence proves it.
 
-After delivering the explanation, ask:
-
-> Bạn có muốn dùng `$sk-visualizer` để tạo một file HTML giúp nhìn trực quan hơn không?
+After delivering the explanation, offer in the user's language to turn it into one HTML page with `$sk-visualizer`.
 
 Do not invoke `$sk-visualizer` or create the HTML file until the user explicitly agrees. If the user agrees, hand the explanation to `$sk-visualizer` and follow that skill's one-HTML-file contract.

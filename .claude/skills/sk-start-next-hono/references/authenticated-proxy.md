@@ -1,6 +1,6 @@
 # Complete same-origin authenticated proxy
 
-Read this reference whenever authentication and `/api/backend/*` are selected, for either Node.js or Workers Hono. It supplies a complete JSON proxy transport, not a login implementation. Adapt imports and an inspected existing response contract; do not replace user-owned code wholesale. Examples target Next.js App Router with asynchronous `cookies()` and route `params` (Next.js 15+); match the project's actual supported version before implementation.
+Read this reference whenever authentication and `/api/backend/*` are selected, for either Node.js or Workers Hono. It supplies a complete JSON proxy transport, not a login implementation. Adapt imports and an inspected existing response contract; do not replace user-owned code wholesale. Examples target Next.js App Router with asynchronous `cookies()` and route `params` (introduced in Next.js 15, required in Next.js 16); match the project's actual supported version before implementation.
 
 ## Contents
 
@@ -360,7 +360,7 @@ Defining an unused middleware file is not protection. Mount the guard before pro
 
 ```ts
 import { Hono } from "hono";
-import { failure, success } from "./lib/api";
+import { failure, success } from "./lib/api.js";
 
 const app = new Hono(); // Preserve the project's actual Bindings/Variables generic.
 app.get("/v1/health", (c) => c.json(success({ status: "ok" })));
@@ -402,7 +402,7 @@ For each row, identify the actual branch/helper/import in source. If execution i
 
 The examples are source reference patterns, not a tested package or proof of production readiness. Match versions, APIs, existing contracts and approved workload limits before adapting them; do not create runnable example files or execute checks solely because these snippets exist. The fetch timeout covers the backend fetch and its response body, not the time spent accepting a slow browser upload; host/reverse-proxy request timeouts and body limits must cover that separately. A successful envelope decoder is not Hono authentication, feature DTO validation, rate limiting or a full dependency audit.
 
-- [Next.js 15 Route Handler reference](https://nextjs.org/docs/15/app/api-reference/file-conventions/route)
-- [Next.js 15 asynchronous cookies API](https://nextjs.org/docs/15/app/api-reference/functions/cookies)
+- [Next.js Route Handler reference](https://nextjs.org/docs/app/api-reference/file-conventions/route)
+- [Next.js asynchronous cookies API](https://nextjs.org/docs/app/api-reference/functions/cookies)
 - [Hono middleware composition](https://hono.dev/docs/guides/middleware)
 - [Shared setup/security rules](setup-guideline.md#6-add-the-authenticated-proxy)

@@ -1,6 +1,6 @@
 ---
 name: sk-visualizer
-description: Convert a short prompt or existing conversation material into a single readable HTML page. Use when the user asks for an HTML mockup, visualizer, visual document, diagram page, or a visualization of a spec, proposal, report, implementation plan, or technical doc, or a clearer visual form of agent-user discussion artifacts.
+description: Convert a short prompt or existing conversation material into a single readable HTML page. Use when the user asks for an HTML mockup, visualizer, visual document, diagram page, or a visualization of a spec, proposal, report, implementation plan, or technical doc, or a clearer visual form of agent-user discussion artifacts, in English or Vietnamese, such as "trực quan hóa spec này" or "tạo trang HTML từ báo cáo".
 ---
 
 # sk-visualizer

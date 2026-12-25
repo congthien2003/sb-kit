@@ -4,7 +4,7 @@ CLI cài đặt bộ agent skills được đóng gói sẵn vào project hiện
 
 ## Prerequisites
 
-- Node.js 20.12.0 trở lên với npm/npx.
+- Node.js 20.12.0 trở lên với npm/npx. Project tạo bằng `create next-hono` cần Node.js 22.12.0 trở lên vì dùng Hono 5.
 - Một project đích có quyền tạo thư mục `.agents` (và `.claude` nếu chọn cài cho Claude Code).
 
 ## Installation

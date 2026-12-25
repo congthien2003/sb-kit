@@ -6,6 +6,7 @@ Follow these steps after the setup plan is approved. The workspace must already 
 
 - [1. Inspect the bootstrap](#1-inspect-the-bootstrap)
 - [2. Confirm current tooling](#2-confirm-current-tooling)
+  - [Current major versions](#current-major-versions)
   - [Dependency security selection](#dependency-security-selection)
 - [3. Configure the server](#3-configure-the-server)
 - [4. Configure PostgreSQL and Drizzle](#4-configure-postgresql-and-drizzle)
@@ -43,6 +44,13 @@ Confirm only one root pnpm lockfile exists. Report child npm, Yarn, or Bun lockf
 ## 2. Confirm current tooling
 
 Inspect the versions already selected by the generated manifests and lockfile. Preserve them unless the approved setup needs a change; report known affected versions instead of silently upgrading unrelated dependencies.
+
+### Current major versions
+
+The CLI installs the latest generators, so new workspaces start on these lines (checked 2026-12-25). Trust the generated manifests over this list, and do not upgrade an older workspace without approval.
+
+- **Hono 5 and `@hono/node-server` 2** need Node.js 22.12 or newer and are ESM only. The Node.js template compiles with `module: "NodeNext"`, so relative imports in `server/` need a `.js` extension. `c.req.json()` returns `unknown`: validate it with the project's schema library. `c.json(undefined)` throws, and adapters such as `hono/cloudflare-workers` moved to `@hono/*` packages. See the [Hono migration guide](https://github.com/honojs/hono/blob/main/docs/MIGRATION.md).
+- **Next.js 16** removed synchronous access to `cookies()`, `headers()`, `params`, and `searchParams`; always await them. See the [Next.js 16 upgrade guide](https://nextjs.org/docs/app/guides/upgrading/version-16).
 
 ### Dependency security selection
 

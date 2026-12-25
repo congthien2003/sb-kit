@@ -1,6 +1,6 @@
 ---
 name: sk-release
-description: Prepare a software release and version bump. Use when drafting a release from Git history, choosing a SemVer patch/minor/major version, reviewing release readiness, generating a changelog or release summary, or preparing commit and Git tag commands without pushing or committing automatically.
+description: Prepare a software release and version bump. Use when drafting a release from Git history, choosing a SemVer patch/minor/major version, reviewing release readiness, generating a changelog or release summary, or preparing commit and Git tag commands without pushing or committing automatically. Use for English or Vietnamese requests such as "prepare a release", "chuẩn bị release", or "tăng version".
 ---
 
 # Release preparation
@@ -13,14 +13,14 @@ Prepare releases without pushing, committing, or creating a Git tag. Respect rep
 2. Find the most recent reachable version tag. If none exists, state that the release baseline is the initial commit or an explicitly supplied ref.
 3. Inspect commits from that tag (or baseline) through `HEAD`. Group user-visible changes as features, bug fixes, documentation, maintenance, and breaking changes. Do not invent details not supported by the diff or commit history.
 4. Check and report release readiness:
-   - test status: use existing supplied results; otherwise mark **Not verified** and provide the command for the user to run;
+   - test status: run the project's existing checks when the repository and user allow it, or use supplied results; otherwise mark **Not verified** and provide the command;
    - documentation: identify docs changed or still needing updates;
    - breaking changes: detect API/config/behavior removals or incompatible changes, and mark **None identified** only when evidence supports it.
 5. Recommend the version bump using SemVer:
    - `major` for confirmed breaking changes;
    - `minor` for backward-compatible features;
    - `patch` for backward-compatible fixes only.
-   State the current version, proposed version, rationale, and any uncertainty. Do not edit version files during a preparation-only request. For a requested bump, plan and obtain approval before editing when required by repository instructions.
+   State the current version, proposed version, rationale, and any uncertainty. Search the repository for the current version and list every file that must change with it, such as lockfiles and plugin manifests, not only the main package manifest. Do not edit version files during a preparation-only request. For a requested bump, plan and obtain approval before editing when required by repository instructions.
 6. Draft a changelog and release summary in the required format below.
 7. Provide a commit-message template and the exact Git tag command, but never run `git commit`, `git tag`, or `git push` unless the user explicitly asks.
 
@@ -28,7 +28,7 @@ Prepare releases without pushing, committing, or creating a Git tag. Respect rep
 
 Always finish with this concise summary, using `None identified` and `Not verified` where applicable:
 
-```markdown
+````markdown
 ## Release summary
 
 - Release version: `vX.Y.Z` (from `vA.B.C`)
@@ -56,7 +56,7 @@ git commit -m "chore(release): vX.Y.Z"
 git tag -a vX.Y.Z -m "Release vX.Y.Z"
 git push origin <branch> --follow-tags
 ```
-```
+````
 
 Use a changelog section headed `## [X.Y.Z] - YYYY-MM-DD`, with `### Added`, `### Fixed`, `### Changed`, and `### Breaking changes` only when each has entries. Omit empty sections.
 

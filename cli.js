@@ -328,7 +328,7 @@ function writeRootFiles(targetDir, packageName, pnpmVersion) {
     private: true,
     packageManager: `pnpm@${pnpmVersion}`,
     engines: {
-      node: ">=20.12.0",
+      node: ">=22.12.0",
     },
     scripts: {
       "dev:client": "pnpm --dir client dev",
