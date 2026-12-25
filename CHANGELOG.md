@@ -6,6 +6,14 @@
 
 - Add supporting `sk-team`: the current Claude Code or Codex session plans, splits and reviews work while pi workers edit the code in Herdr panes or through the pi CLI. It checks for `pi` and `herdr` first and stops with install instructions when either is missing.
 
+### Changed
+
+- Shorten `sk-excute` to one inline workflow with separate spec and plan approvals. It no longer dispatches scout, researcher, or worker roles unless the user names one, and no longer adds a plan self-review step or consults an advisor.
+- Size `sk-excute` tasks after reading the code. Changes that are hard to undo or affect access, data, or money get a risk section in the spec; work too broad for one plan is split first.
+- Run existing project checks in `sk-excute` unless the user, project, or host forbids them, and report skipped checks as `Not run` and pre-existing failures separately.
+- Make the `create next-hono` handoff ask for one setup plan approval instead of also applying the `sk-excute` gates.
+- Replace the `sk-excute` evals with ten cases covering sizing, risk, checks, existing changes, embedded instructions, and explicit roles.
+
 ## [3.7.0] - 2026-11-26
 
 ### Added

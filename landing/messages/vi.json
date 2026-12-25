@@ -116,7 +116,7 @@
         },
         "deliver": {
           "title": "Triển khai và verify",
-          "description": "Sửa theo plan đã duyệt, rà diff, rồi chạy build và test chỉ khi được phép."
+          "description": "Sửa theo plan đã duyệt, rà diff, rồi chạy build và test, trừ khi bạn hoặc project cấm."
         }
       }
     },

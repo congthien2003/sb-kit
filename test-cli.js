@@ -710,6 +710,11 @@ assert.ok(
   "template must keep the COMPONENTS comment SKILL.md removes",
 );
 
+const excuteEvals = parseJson(fs.readFileSync(path.join(__dirname, ".agents", "skills", "sk-excute", "evals", "evals.json"), "utf8"), "sk-excute");
+assert.strictEqual(excuteEvals.skill_name, "sk-excute");
+assert.deepStrictEqual(excuteEvals.evals.map(({ id }) => id), excuteEvals.evals.map((_, index) => index + 1));
+assert.ok(excuteEvals.evals.every((item) => item.prompt && item.expected_output && Array.isArray(item.files) && item.expectations.length));
+
 const NEW_SKILLS_WITH_EVALS = ["sk-debug", "sk-review-diff", "sk-idea-to-docs", "sk-team"];
 for (const skill of NEW_SKILLS_WITH_EVALS) {
   const source = path.join(__dirname, ".agents", "skills", skill);
@@ -1191,11 +1196,11 @@ try {
   assertVisualizerReferences(defaultCreate.target, ".agents");
   assert.ok(!fs.existsSync(path.join(defaultCreate.target, ".claude")));
   assert.ok(defaultCreate.handoff.includes("$sk-start-next-hono"));
-  assert.match(defaultCreate.handoff, /short inline path for small tasks/);
-  assert.match(defaultCreate.handoff, /owns the\s+spec, todo plan, implementation, and final review/);
-  assert.match(defaultCreate.handoff, /approval for the spec, then for the plan, before edits/);
+  assert.match(defaultCreate.handoff, /needs only the one plan approval above/);
+  assert.match(defaultCreate.handoff, /Do not start sk-excute for this setup/);
+  assert.match(defaultCreate.handoff, /approve a spec and then a plan before edits/);
   assert.match(defaultCreate.handoff, /Do not dispatch scout, researcher, or worker roles unless I explicitly request one/);
-  assert.match(defaultCreate.handoff, /stop and ask to split it/);
+  assert.doesNotMatch(defaultCreate.handoff, /ask to split it/);
   assert.match(defaultCreate.handoff, /report those checks as Not run/);
   assert.doesNotMatch(defaultCreate.handoff, /self-reviewed/);
   assert.doesNotMatch(defaultCreate.handoff, /Only scout, researcher, and worker roles may be dispatched/);

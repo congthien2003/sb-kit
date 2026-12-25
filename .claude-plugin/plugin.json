@@ -1,6 +1,6 @@
 {
   "name": "sb-kit",
-  "description": "SaboKit agent skills for Claude Code: risk-sized implementation workflow, debugging, diff review, code explanation, docs, HTML visualizers and slides, landing pages, releases, and Next.js + Hono workspace setup.",
+  "description": "SaboKit agent skills for Claude Code: approval-gated implementation workflow, debugging, diff review, code explanation, docs, HTML visualizers and slides, landing pages, releases, and Next.js + Hono workspace setup.",
   "version": "3.7.0",
   "author": {
     "name": "congthien2003",

@@ -410,13 +410,13 @@ Before modifying files, present a concise file-scoped plan and wait for my
 approval. Follow the repository AGENTS.md. Do not commit code. Do not run
 build, test, lint, or verification commands unless I explicitly allow them.
 
-The installed sk-excute workflow is a short inline path for small tasks.
-The main agent owns the spec, todo plan, implementation, and final review.
-Obtain my approval for the spec, then for the plan, before edits.
-Do not dispatch scout, researcher, or worker roles unless I explicitly request one.
-If the task is not small, stop and ask to split it.
-After implementation, review the diff. If I have not allowed build, test, or
-verification commands, report those checks as Not run and give me the commands.`;
+This setup needs only the one plan approval above. After implementation,
+review the diff. If I have not allowed build, test, or verification commands,
+report those checks as Not run and give me the commands.
+
+Do not start sk-excute for this setup. It is installed for later changes to
+this project, where I approve a spec and then a plan before edits.
+Do not dispatch scout, researcher, or worker roles unless I explicitly request one.`;
 }
 
 function createNextHonoProject(

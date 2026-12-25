@@ -2,10 +2,4 @@
 interface:
   display_name: "SK Excute"
   short_description: "Short spec, plan, implement, and verify workflow"
-  default_prompt: >-
-    Use $sk-excute for this small task: understand the request, read the
-    relevant code, and get my approval for a short spec. Then get my approval
-    for a todo plan before editing. Implement inline, review the diff, and run
-    build and test only if I allow those commands. If I do not, report them as
-    Not run. Stop and ask to split the task if it is not small. Do not dispatch
-    a role unless I explicitly request one. Do not commit unless I ask.
+  default_prompt: "Use $sk-excute to implement this change, with my approval for the spec and then the plan before editing."

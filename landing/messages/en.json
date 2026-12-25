@@ -116,7 +116,7 @@
         },
         "deliver": {
           "title": "Implement and verify",
-          "description": "Make the approved changes, review the diff, and run build and test only if allowed."
+          "description": "Make the approved changes, review the diff, and run build and test unless you or the project forbid it."
         }
       }
     },
