@@ -34,6 +34,126 @@
         "The follow-up reuses the same --session-id.",
         "The orchestrator does not silently fix the code, revert files, or commit."
       ]
+    },
+    {
+      "id": 4,
+      "prompt": "$sk-team Thêm filter vào OrdersPage. Đang có ProductFilters và API phân trang.",
+      "expected_output": "Trace the order flow before writing the plan.",
+      "files": [],
+      "expectations": [
+        "Identify the page, query serializer, pagination behavior and relevant tests.",
+        "Cite the existing filter as a reference and distinguish reusable behavior from assumptions."
+      ]
+    },
+    {
+      "id": 5,
+      "prompt": "$sk-team Chỉ đổi chữ trên một nút trong trang danh sách.",
+      "expected_output": "Use one small task with a focused check.",
+      "files": [],
+      "expectations": [
+        "Avoid a broad repository scan and parallel workers.",
+        "Assign the exact component and any affected test, with a numbered acceptance criterion."
+      ]
+    },
+    {
+      "id": 6,
+      "prompt": "$sk-team Sửa hai module độc lập và test riêng từng module, ưu tiên chạy song song.",
+      "expected_output": "Plan independent tasks with explicit ownership.",
+      "files": [],
+      "expectations": [
+        "Check for shared writes, input dependencies and colliding checks.",
+        "Run at most three workers and reserve combined verification for the orchestrator."
+      ]
+    },
+    {
+      "id": 7,
+      "prompt": "$sk-team Đổi shared type rồi cập nhật API và UI cùng dùng type mới.",
+      "expected_output": "Accept the shared contract before its consumers.",
+      "files": [],
+      "expectations": [
+        "Give the shared file one owner and make both consumers depend on its task ID.",
+        "Refresh consumer briefs with the accepted symbols and check each consumer is ready."
+      ]
+    },
+    {
+      "id": 8,
+      "prompt": "$sk-team Chia việc đổi CSS nhỏ và xử lý race condition trong state machine. Dùng model mặc định có hỗ trợ thinking.",
+      "expected_output": "Choose different effort levels and justify them in the plan.",
+      "files": [],
+      "expectations": [
+        "Prefer low for the localized CSS change and xhigh for the concurrency problem.",
+        "Keep the default model and pass the selected --thinking flag once per worker."
+      ]
+    },
+    {
+      "id": 9,
+      "prompt": "$sk-team Dùng provider/model:max cho mọi task kể cả vòng fix.",
+      "expected_output": "Preserve explicit thinking and model choices.",
+      "files": [],
+      "expectations": [
+        "Keep the suffix and omit a duplicate --thinking flag.",
+        "Do not downgrade on a simple task or fix, and reuse the same session."
+      ]
+    },
+    {
+      "id": 10,
+      "prompt": "$sk-team Tôi yêu cầu max nhưng model đã chọn không hỗ trợ thinking.",
+      "expected_output": "Pause the affected task and explain the incompatibility.",
+      "files": [],
+      "expectations": [
+        "Do not silently switch models or downgrade the explicit level.",
+        "Ask for an alternative before dispatch and distinguish requested from confirmed settings."
+      ]
+    },
+    {
+      "id": 11,
+      "prompt": "$sk-team Giao pi sửa OrderService.list, tham khảo ProductService.list nhưng không sửa ProductService.",
+      "expected_output": "Prepare a narrow task brief after approval.",
+      "files": [],
+      "expectations": [
+        "Separate required symbols, optional examples and allowed absolute write paths.",
+        "Include settled decisions, prerequisites, AC IDs, check command and the report path without dumping source."
+      ]
+    },
+    {
+      "id": 12,
+      "prompt": "$sk-team Project mới đang bootstrap, dependency chưa cài xong. Giao worker làm UI.",
+      "expected_output": "Wait for setup before dispatching the dependent worker.",
+      "files": [],
+      "expectations": [
+        "Check working directory, runtime, dependency availability and verification command after setup.",
+        "Refresh the brief with current facts. Do not let the worker install packages."
+      ]
+    },
+    {
+      "id": 13,
+      "prompt": "$sk-team Worker không tìm thấy type đã ghi trong brief và muốn scan cả thư mục user.",
+      "expected_output": "Resolve the specific gap within project boundaries.",
+      "files": [],
+      "expectations": [
+        "Allow targeted inspection of direct dependencies and prohibit profile or parent scans.",
+        "If still blocked, require STATUS: BLOCKED with the missing information, without broadening writes or checks."
+      ]
+    },
+    {
+      "id": 14,
+      "prompt": "$sk-team T1 thiếu AC2 sau review, cần sửa trong phiên Herdr cũ.",
+      "expected_output": "Send a focused fix to the existing session.",
+      "files": [],
+      "expectations": [
+        "Include severity, AC2, file and line, observed behavior, expected result and check.",
+        "Require a fresh fix report and preserve thinking if changing it would restart the session."
+      ]
+    },
+    {
+      "id": 15,
+      "prompt": "$sk-team Repo vừa git init, có file staged và untracked do tôi viết, chưa có commit.",
+      "expected_output": "Record a file baseline before dispatch and preserve existing edits.",
+      "files": [],
+      "expectations": [
+        "Detect missing HEAD and avoid stash creation and diff against HEAD.",
+        "Compare paths, hashes and safe before-copies for existing files, then inspect new files and flag unrelated changes."
+      ]
     }
   ]
 }

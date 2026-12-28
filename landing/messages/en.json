@@ -150,6 +150,108 @@
         "spec": "Scope, user flows, and acceptance criteria.",
         "plan": "Implementation phases, dependencies, and completion criteria."
       }
+    },
+    "team": {
+      "title": "Orchestrate a team of Pi workers",
+      "description": "Use Codex or Claude Code as the orchestrator: it explores the code, plans the work, delegates tasks to Pi workers, and reviews every change. Pi implements each task inside Herdr panes so you can watch it work. Both Pi and Herdr are required; outside Herdr, sk-team falls back to the pi CLI.",
+      "run": "Run the team demo",
+      "running": "Running",
+      "rerun": "Run the team demo again",
+      "approve": "Approve plan",
+      "stagesLabel": "Team workflow stages",
+      "status": {
+        "idle": "Demo · simulated locally, no API calls or real agents",
+        "explore": "Exploring and planning…",
+        "approval": "Waiting for your approval.",
+        "workers": "Pi workers in Herdr · {done} of {total} done",
+        "review": "Reviewing changes and checks.",
+        "complete": "Team workflow complete: 3 tasks accepted."
+      },
+      "stages": {
+        "explore": {
+          "title": "Explore and plan",
+          "description": "Codex or Claude Code reads the code, splits the work into tasks, and writes a plan for your approval."
+        },
+        "approve": {
+          "title": "You approve",
+          "description": "Nothing is dispatched until you approve. The demo waits on this button just as the real skill waits for you."
+        },
+        "workers": {
+          "title": "Pi workers implement",
+          "description": "Pi workers update the API, UI, and tests in parallel, each in a separate Herdr pane."
+        },
+        "review": {
+          "title": "Review and finish",
+          "description": "The orchestrator reviews every worker diff, confirms the acceptance criteria, and runs the project checks once."
+        }
+      },
+      "orchestrator": {
+        "label": "Orchestrator · Codex / Claude Code",
+        "views": {
+          "idle": {
+            "title": "Ready to orchestrate",
+            "line1": "Run the demo to watch the orchestrator coordinate Pi workers.",
+            "line2": "This is a local simulation: no API calls or real agents."
+          },
+          "explore": {
+            "title": "Exploring the code and drafting tasks",
+            "line1": "Reading repository guidance and affected files.",
+            "line2": "Splitting the work into API, UI, and tests tasks."
+          },
+          "approval": {
+            "title": "Plan ready for approval",
+            "line1": "Plan: API, UI, and tests tasks on separate files.",
+            "line2": "Nothing is dispatched until you approve."
+          },
+          "workers": {
+            "title": "Workers running in Herdr panes",
+            "line1": "Three Pi workers are implementing their tasks in parallel.",
+            "line2": "Each worker checks its own changes."
+          },
+          "review": {
+            "title": "Reviewing worker results",
+            "line1": "Reading each diff against the acceptance criteria.",
+            "line2": "Running project checks on the combined change."
+          },
+          "complete": {
+            "title": "All tasks accepted",
+            "line1": "Every worker result passed review.",
+            "line2": "Checks passed with no follow-up tasks."
+          }
+        }
+      },
+      "herdr": {
+        "label": "Herdr panes",
+        "note": "Inside Herdr you watch each Pi worker live. Outside Herdr, sk-team uses the pi CLI fallback."
+      },
+      "workerStatus": {
+        "queued": "Queued",
+        "working": "In progress",
+        "done": "Done"
+      },
+      "tasks": {
+        "api": {
+          "name": "API worker",
+          "goal": "Add the endpoint and request validation.",
+          "line1": "Read the route handler and schema.",
+          "line2": "+ Add the new endpoint.",
+          "line3": "✓ API check passed."
+        },
+        "ui": {
+          "name": "UI worker",
+          "goal": "Update the form and its success state.",
+          "line1": "Read the form component.",
+          "line2": "+ Add success and error states.",
+          "line3": "✓ Responsive check passed."
+        },
+        "tests": {
+          "name": "Tests worker",
+          "goal": "Cover the new endpoint and UI flow.",
+          "line1": "Read the existing test suite.",
+          "line2": "+ Add success and failure cases.",
+          "line3": "✓ 12 tests passed."
+        }
+      }
     }
   },
   "Contact": {

@@ -724,7 +724,8 @@ for (const skill of NEW_SKILLS_WITH_EVALS) {
   assert.ok(instructions.includes(`name: ${skill}`));
   assert.ok(metadata.includes(`default_prompt: "$${skill}"`));
   assert.strictEqual(evals.skill_name, skill);
-  assert.deepStrictEqual(evals.evals.map(({ id }) => id), [1, 2, 3]);
+  const expectedIds = skill === "sk-team" ? Array.from({ length: 15 }, (_, i) => i + 1) : [1, 2, 3];
+  assert.deepStrictEqual(evals.evals.map(({ id }) => id), expectedIds);
   assert.ok(evals.evals.every((item) => item.prompt && item.expected_output && Array.isArray(item.files) && item.expectations.length));
   assert.strictEqual(SB_KIT_SKILLS.includes(skill), ["sk-review-diff", "sk-idea-to-docs"].includes(skill));
   withDisposableTarget("sb-kit-new-skill-", (target) => {
@@ -732,6 +733,20 @@ for (const skill of NEW_SKILLS_WITH_EVALS) {
       captureLogs(() => install([skill], root, target));
       const installed = path.join(target, root, "skills", skill);
       assert.strictEqual(stateTools.snapshot(installed).treeHash, stateTools.snapshot(source).treeHash);
+      if (skill === "sk-team") {
+        for (const file of [
+          "references/exploration.md",
+          "references/task-decomposition.md",
+          "references/thinking-levels.md",
+          "references/herdr.md",
+          "references/pi-cli.md",
+          "templates/task.md",
+          "templates/fix.md",
+        ]) {
+          assert.ok(instructions.includes(`](${file})`), `Missing sk-team link to ${file}`);
+          assert.ok(fs.readFileSync(path.join(installed, file), "utf8").trim(), `Empty ${root} ${file}`);
+        }
+      }
       fs.writeFileSync(path.join(installed, "SKILL.md"), "user-owned sentinel");
       captureLogs(() => install([skill], root, target));
       assert.strictEqual(fs.readFileSync(path.join(installed, "SKILL.md"), "utf8"), "user-owned sentinel");

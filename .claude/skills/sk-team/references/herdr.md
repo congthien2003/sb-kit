@@ -19,7 +19,9 @@ Each task gets its own pane and pi session, so the user can watch it. The comman
    herdr agent start sk-t1-<runId> --kind pi --pane <pane-id> --timeout 60000 -- --name "sk-team T1"
    ```
 
-   Add `--model <pattern>` after `--` only when the user chose a model. On `agent_not_ready`, read the pane. If pi shows a trust, login or approval question, ask the user; do not answer it for them.
+   Append pi flags after `--` according to [thinking levels](thinking-levels.md). For example, append `--thinking medium` for a routine task on a supported default model, or `--model <provider/id> --thinking high` when the user selected that model. For a model with a thinking suffix, pass only `--model <provider/id:level>`.
+
+   Check the startup display when available. On `agent_not_ready`, read the pane. If pi shows a trust, login or approval question, ask the user; do not answer it for them.
 
 ## Send work and wait
 
@@ -41,7 +43,7 @@ herdr agent get <name>
 herdr agent read <name> --source recent-unwrapped --lines 120
 ```
 
-Send a fix brief to the same agent name:
+Send a fix brief to the same agent name. Keep the existing thinking level unless a supported in-session control can apply the agreed change. Never send startup flags as prompt text.
 
 ```bash
 herdr agent prompt sk-t1-<runId> "Read <runDir>/T1.fix1.md and carry out that follow-up." --wait --timeout 540000

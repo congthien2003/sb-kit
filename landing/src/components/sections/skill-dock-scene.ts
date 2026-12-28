@@ -12,7 +12,11 @@ type DockEvents = {
 const tiltLimit = THREE.MathUtils.degToRad(4);
 
 export function mountSkillDock(host: HTMLDivElement, events: DockEvents) {
-  const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true, powerPreference: 'low-power' });
+  const renderer = new THREE.WebGLRenderer({
+    alpha: true,
+    antialias: true,
+    powerPreference: 'low-power',
+  });
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = THREE.PCFShadowMap;
   renderer.setClearColor(0, 0);
@@ -37,7 +41,14 @@ export function mountSkillDock(host: HTMLDivElement, events: DockEvents) {
   key.position.set(-3, 7, 5);
   key.castShadow = true;
   key.shadow.mapSize.set(1024, 1024);
-  Object.assign(key.shadow.camera, { left: -5, right: 5, top: 5, bottom: -5, near: 0.5, far: 20 });
+  Object.assign(key.shadow.camera, {
+    left: -6.5,
+    right: 6.5,
+    top: 6.5,
+    bottom: -6.5,
+    near: 0.5,
+    far: 20,
+  });
   key.shadow.camera.updateProjectionMatrix();
   key.shadow.normalBias = 0.018;
   const edge = new THREE.DirectionalLight(0xffffff, 2.2);
@@ -67,32 +78,51 @@ export function mountSkillDock(host: HTMLDivElement, events: DockEvents) {
     if (disposed || !visible || document.hidden) return;
     dock.modules.forEach(({ cartridge, lamp }, i) => {
       cartridge.position.y = poses[i].entry + poses[i].lift;
-      lamp.emissiveIntensity = Math.max(0.035, poses[i].flash, Math.min(0.95, poses[i].lift * 4));
+      lamp.emissiveIntensity = Math.max(
+        0.035,
+        poses[i].flash,
+        Math.min(0.95, poses[i].lift * 4),
+      );
     });
     renderer.render(scene, camera);
     host.dataset.ready = 'true';
   }
 
   function invalidate() {
-    if (!disposed && visible && !document.hidden && !frame) frame = requestAnimationFrame(render);
+    if (!disposed && visible && !document.hidden && !frame)
+      frame = requestAnimationFrame(render);
   }
 
   const intro = gsap.timeline({ paused: true, onUpdate: invalidate });
   poses.forEach((pose, i) => {
     const start = 0.19 * i;
-    intro.to(pose, { entry: 0, duration: 0.65, ease: 'power3.out' }, start)
+    intro
+      .to(pose, { entry: 0, duration: 0.65, ease: 'power3.out' }, start)
       .to(pose, { flash: 1, duration: 0.08 }, start + 0.51)
       .to(pose, { flash: 0, duration: 0.32 }, start + 0.59);
   });
 
-  const tiltX = gsap.quickTo(dock.root.rotation, 'x', { duration: 0.36, ease: 'power2.out', onUpdate: invalidate });
-  const tiltY = gsap.quickTo(dock.root.rotation, 'y', { duration: 0.36, ease: 'power2.out', onUpdate: invalidate });
+  const tiltX = gsap.quickTo(dock.root.rotation, 'x', {
+    duration: 0.36,
+    ease: 'power2.out',
+    onUpdate: invalidate,
+  });
+  const tiltY = gsap.quickTo(dock.root.rotation, 'y', {
+    duration: 0.36,
+    ease: 'power2.out',
+    onUpdate: invalidate,
+  });
 
   function highlight(index: number | null) {
     if (exiting || index === highlighted) return;
     highlighted = index;
     poses.forEach((pose, i) => {
-      gsap.to(pose, { lift: i === index ? 0.19 : 0, duration: 0.22, overwrite: 'auto', onUpdate: invalidate });
+      gsap.to(pose, {
+        lift: i === index ? 0.19 : 0,
+        duration: 0.22,
+        overwrite: 'auto',
+        onUpdate: invalidate,
+      });
     });
   }
 
@@ -102,8 +132,11 @@ export function mountSkillDock(host: HTMLDivElement, events: DockEvents) {
     intro.progress(1).pause();
     poses.forEach((pose, i) => {
       gsap.to(pose, {
-        lift: i === index ? 0.92 : 0, duration: 0.22,
-        ease: 'power2.out', overwrite: 'auto', onUpdate: invalidate,
+        lift: i === index ? 0.92 : 0,
+        duration: 0.22,
+        ease: 'power2.out',
+        overwrite: 'auto',
+        onUpdate: invalidate,
       });
     });
     return true;
@@ -124,14 +157,21 @@ export function mountSkillDock(host: HTMLDivElement, events: DockEvents) {
   const ray = new THREE.Raycaster();
   const mouse = new THREE.Vector2();
   const roots = dock.modules.map(({ cartridge }) => cartridge);
-  roots.forEach((group, i) => group.traverse((object) => { object.userData.moduleIndex = i; }));
+  roots.forEach((group, i) =>
+    group.traverse((object) => {
+      object.userData.moduleIndex = i;
+    }),
+  );
 
   function hit(event: PointerEvent) {
     const rect = canvas.getBoundingClientRect();
-    mouse.set((event.clientX - rect.left) / rect.width * 2 - 1, 1 - (event.clientY - rect.top) / rect.height * 2);
+    mouse.set(
+      ((event.clientX - rect.left) / rect.width) * 2 - 1,
+      1 - ((event.clientY - rect.top) / rect.height) * 2,
+    );
     ray.setFromCamera(mouse, camera);
     const first = ray.intersectObjects(roots, true)[0];
-    return first ? first.object.userData.moduleIndex as number : null;
+    return first ? (first.object.userData.moduleIndex as number) : null;
   }
 
   function point(index: number | null) {
@@ -157,38 +197,54 @@ export function mountSkillDock(host: HTMLDivElement, events: DockEvents) {
   let down: { x: number; y: number; id: number; module: number } | null = null;
   function onDown(event: PointerEvent) {
     const index = hit(event);
-    down = event.isPrimary && event.button === 0 && index !== null
-      ? { x: event.clientX, y: event.clientY, id: event.pointerId, module: index }
-      : null;
+    down =
+      event.isPrimary && event.button === 0 && index !== null
+        ? {
+            x: event.clientX,
+            y: event.clientY,
+            id: event.pointerId,
+            module: index,
+          }
+        : null;
   }
 
   function onUp(event: PointerEvent) {
     const start = down;
     down = null;
-    if (!start || start.id !== event.pointerId || Math.hypot(event.clientX - start.x, event.clientY - start.y) > 8) return;
+    if (
+      !start ||
+      start.id !== event.pointerId ||
+      Math.hypot(event.clientX - start.x, event.clientY - start.y) > 8
+    )
+      return;
     if (hit(event) === start.module) events.activate(start.module);
   }
 
-  function onCancel() { down = null; }
+  function onCancel() {
+    down = null;
+  }
 
   function resize() {
     const width = host.clientWidth;
     const height = host.clientHeight;
     if (!width || !height) return;
     const aspect = width / height;
-    const halfHeight = Math.max(2.4, 3.55 / aspect);
+    const halfHeight = Math.max(2.9, 3.55 / aspect);
     camera.left = -halfHeight * aspect;
     camera.right = halfHeight * aspect;
     camera.top = halfHeight;
     camera.bottom = -halfHeight;
     camera.updateProjectionMatrix();
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio, width < 520 ? 1.35 : 1.75));
+    renderer.setPixelRatio(
+      Math.min(window.devicePixelRatio, width < 520 ? 1.35 : 1.75),
+    );
     renderer.setSize(width, height, false);
     invalidate();
   }
 
   function updateTheme() {
-    const dark = getComputedStyle(document.documentElement).colorScheme === 'dark';
+    const dark =
+      getComputedStyle(document.documentElement).colorScheme === 'dark';
     dock.setTheme(dark);
     edge.intensity = dark ? 3.3 : 2.2;
     floorMaterial.opacity = dark ? 0.48 : 0.18;
@@ -214,7 +270,10 @@ export function mountSkillDock(host: HTMLDivElement, events: DockEvents) {
   const size = new ResizeObserver(resize);
   size.observe(host);
   const theme = new MutationObserver(updateTheme);
-  theme.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+  theme.observe(document.documentElement, {
+    attributes: true,
+    attributeFilter: ['data-theme'],
+  });
   const systemTheme = matchMedia('(prefers-color-scheme: dark)');
   systemTheme.addEventListener('change', updateTheme);
   document.addEventListener('visibilitychange', syncVisibility);
@@ -228,7 +287,9 @@ export function mountSkillDock(host: HTMLDivElement, events: DockEvents) {
   resize();
 
   return {
-    highlight, eject, reset,
+    highlight,
+    eject,
+    reset,
     dispose() {
       disposed = true;
       viewport.disconnect();

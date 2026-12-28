@@ -150,6 +150,108 @@
         "spec": "Phạm vi, luồng sử dụng và tiêu chí chấp nhận.",
         "plan": "Các giai đoạn, thứ tự phụ thuộc và điều kiện hoàn thành."
       }
+    },
+    "team": {
+      "title": "Điều phối một nhóm worker Pi",
+      "description": "Dùng Codex hoặc Claude Code làm orchestrator: khám phá code, lập kế hoạch, giao task cho các worker Pi và duyệt lại mọi thay đổi. Pi triển khai từng task trong các pane Herdr để bạn theo dõi. Cần cài đủ cả Pi lẫn Herdr; khi chạy ngoài Herdr, sk-team tự dùng pi CLI thay thế.",
+      "run": "Chạy demo nhóm",
+      "running": "Đang chạy",
+      "rerun": "Chạy lại demo nhóm",
+      "approve": "Duyệt plan",
+      "stagesLabel": "Các bước của quy trình nhóm",
+      "status": {
+        "idle": "Mô phỏng · chạy cục bộ, không gọi API hay agent thật",
+        "explore": "Đang khám phá và lập plan…",
+        "approval": "Đang chờ bạn duyệt.",
+        "workers": "Worker Pi trong Herdr · xong {done}/{total}",
+        "review": "Đang duyệt thay đổi và check.",
+        "complete": "Quy trình nhóm hoàn tất: đã nhận 3 task."
+      },
+      "stages": {
+        "explore": {
+          "title": "Khám phá và lập plan",
+          "description": "Codex hoặc Claude Code đọc code, chia việc thành task và ghi plan để bạn duyệt."
+        },
+        "approve": {
+          "title": "Bạn duyệt",
+          "description": "Chưa giao task nào trước khi bạn duyệt. Demo chờ ở nút này giống skill thật chờ bạn xác nhận."
+        },
+        "workers": {
+          "title": "Worker Pi triển khai",
+          "description": "Các worker Pi triển khai API, UI và test song song, mỗi worker trong một pane Herdr riêng."
+        },
+        "review": {
+          "title": "Duyệt và hoàn tất",
+          "description": "Orchestrator đọc lại từng diff của worker, đối chiếu tiêu chí chấp nhận và chạy check dự án một lần."
+        }
+      },
+      "orchestrator": {
+        "label": "Orchestrator · Codex / Claude Code",
+        "views": {
+          "idle": {
+            "title": "Sẵn sàng điều phối",
+            "line1": "Chạy demo để xem orchestrator điều phối các worker Pi.",
+            "line2": "Đây là mô phỏng cục bộ: không gọi API hay chạy agent thật."
+          },
+          "explore": {
+            "title": "Đang khám phá code và chia task",
+            "line1": "Đọc hướng dẫn repo và các file liên quan.",
+            "line2": "Chia việc thành các task API, UI và test."
+          },
+          "approval": {
+            "title": "Plan sẵn sàng để duyệt",
+            "line1": "Plan gồm task API, UI và test trên các file riêng.",
+            "line2": "Chưa giao việc cho đến khi bạn duyệt."
+          },
+          "workers": {
+            "title": "Worker đang chạy trong pane Herdr",
+            "line1": "Ba worker Pi đang triển khai task song song.",
+            "line2": "Mỗi worker kiểm tra phần việc của mình."
+          },
+          "review": {
+            "title": "Đang duyệt kết quả worker",
+            "line1": "Đọc từng diff theo tiêu chí chấp nhận.",
+            "line2": "Chạy check dự án trên phần thay đổi tổng hợp."
+          },
+          "complete": {
+            "title": "Đã nhận mọi task",
+            "line1": "Mọi kết quả worker đều đạt duyệt.",
+            "line2": "Check đạt, không còn task tiếp theo."
+          }
+        }
+      },
+      "herdr": {
+        "label": "Pane Herdr",
+        "note": "Trong Herdr bạn xem trực tiếp từng worker Pi. Ngoài Herdr, sk-team dùng pi CLI thay thế."
+      },
+      "workerStatus": {
+        "queued": "Chờ",
+        "working": "Đang thực hiện",
+        "done": "Hoàn thành"
+      },
+      "tasks": {
+        "api": {
+          "name": "Worker API",
+          "goal": "Thêm endpoint và kiểm tra dữ liệu gửi lên.",
+          "line1": "Đọc route handler và schema.",
+          "line2": "+ Thêm endpoint mới.",
+          "line3": "✓ Check API đạt."
+        },
+        "ui": {
+          "name": "Worker UI",
+          "goal": "Cập nhật form và trạng thái thành công.",
+          "line1": "Đọc component form.",
+          "line2": "+ Thêm trạng thái thành công và lỗi.",
+          "line3": "✓ Check giao diện đạt."
+        },
+        "tests": {
+          "name": "Worker test",
+          "goal": "Bao phủ endpoint mới và luồng UI.",
+          "line1": "Đọc bộ test hiện có.",
+          "line2": "+ Thêm case thành công và lỗi.",
+          "line3": "✓ 12 test đạt."
+        }
+      }
     }
   },
   "Contact": {

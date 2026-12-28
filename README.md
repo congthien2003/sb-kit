@@ -192,7 +192,11 @@ Ví dụ skills mới: `$sk-debug Tìm nguyên nhân lỗi API, chỉ đọc sou
 
 Ví dụ `$sk-app-context App này dành cho nội bộ, ưu tiên table, input và modal chi tiết dễ đọc.` Skill đề xuất `PRODUCT.md`, chỉ ghi sau khi bạn xác nhận.
 
-Ví dụ `$sk-team Thêm bộ lọc trạng thái cho danh sách đơn hàng, giao pi làm.` (Claude Code: `/sk-team ...`). Skill kiểm tra `pi` và `herdr` trước; thiếu một trong hai thì dừng và hướng dẫn cài đặt, không tự cài. Bạn duyệt plan trước khi worker sửa file. Skill không tự commit.
+Ví dụ `$sk-team Thêm bộ lọc trạng thái cho danh sách đơn hàng, giao pi làm.` (Claude Code dùng `/sk-team ...`). Skill kiểm tra `pi` và `herdr` trước. Nếu thiếu, skill dừng và hướng dẫn cài đặt. Skill không tự cài hoặc commit.
+
+Orchestrator đọc luồng xử lý và test liên quan, sau đó trình bạn duyệt phạm vi file, thứ tự thực hiện, mức thinking và cách kiểm tra từng task. Sau khi duyệt, orchestrator xác nhận workspace đã sẵn sàng và giao cho mỗi worker một brief riêng, phân biệt file cần đọc, ví dụ tham khảo và file được sửa. Tối đa ba worker có thể chạy song song khi độc lập. Orchestrator review diff và gửi các điểm cần sửa về đúng session, tối đa hai vòng.
+
+Mặc định skill giữ model đã cấu hình trong pi và chọn thinking theo độ khó. Bạn có thể chỉ định trực tiếp, ví dụ `$sk-team Dùng thinking high cho tất cả task khi refactor bộ lọc đơn hàng.` Nếu model không hỗ trợ mức bạn yêu cầu, skill báo để bạn chọn lại.
 
 Chọn `sk-landing-page` trong nhóm `sk-work` khi chạy `sb-kit install`; skill này không tự cài trong luồng `create next-hono`. Ví dụ sử dụng:
 
